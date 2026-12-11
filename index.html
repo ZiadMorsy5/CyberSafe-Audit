@@ -1424,6 +1424,7 @@
 
     function initTeamLogo() {
       const img = document.getElementById('teamLogoImg');
+      if (img.complete && img.naturalWidth > 0) img.onload();
       const fallback = document.getElementById('teamLogoFallback');
       img.onload = () => {
         img.classList.remove('hidden');
