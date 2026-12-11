@@ -50,7 +50,7 @@
 
 ## 🌐 Live Platform Preview
 
-Watch the **anonymous self-audit risk gauge**, **dynamic lab observation log**, and **interactive 5×5 risk matrix** (`Risk = Likelihood × Severity`) in action — or **[launch the live bilingual CyberSafe Audit web app yourself ↗](https://ziadmorsy5.github.io/cybersafe-audit/)**:
+Watch the **anonymous self-audit risk gauge**, **dynamic lab observation log**, and **interactive 5×5 risk matrix** (`Risk = Likelihood × Severity`) in action — or **[launch the live bilingual CyberSafe Audit web app yourself ↗](https://ziadmorsy5.github.io/CyberSafe-Audit/)**:
 
 <div align="center">
   <a href="#_"><img src="./assets/dashboard-animated.svg" alt="Live Animated CyberSafe Audit Dashboard" width="100%"/></a>
