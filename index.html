@@ -1422,7 +1422,61 @@
        ======================================================================== */
     const adminDialog = document.getElementById('admin-dialog');
 
-  function initTeamLogo
+   function initTeamLogo() {
+  const img = document.getElementById('teamLogoImg') || document.querySelector('header img');
+  if (!img) return;
+  const svg = img.parentElement ? img.parentElement.querySelector('svg') : null;
+
+  const showImg = () => {
+    img.classList.remove('hidden');
+    img.style.display = 'block';
+    if (svg) {
+      svg.classList.add('hidden');
+      svg.style.display = 'none';
+    }
+  };
+
+  const showSvg = () => {
+    img.classList.add('hidden');
+    img.style.display = 'none';
+    if (svg) {
+      svg.classList.remove('hidden');
+      svg.style.display = 'block';
+    }
+  };
+
+  const saved = localStorage.getItem('cybersafe_team_logo') || localStorage.getItem('cybersafe_custom_logo');
+  if (saved) {
+    img.onload = showImg;
+    img.onerror = showSvg;
+    img.src = saved;
+    if (img.complete && img.naturalWidth > 0) showImg();
+    return;
+  }
+
+  const candidates = [
+    './logo.jpg',
+    './Logo.jpg',
+    './logo.JPG',
+    './logo.jpeg',
+    './logo.png',
+    './assets/logo.jpg',
+    './assets/logo.png'
+  ];
+  let idx = 0;
+
+  function tryNext() {
+    if (idx >= candidates.length) {
+      showSvg();
+      return;
+    }
+    img.onload = showImg;
+    img.onerror = tryNext;
+    img.src = candidates[idx++] + '?v=' + Date.now();
+  }
+
+  tryNext();
+}
 
     function openAdminModal() {
       state.lastFocus = document.activeElement;
