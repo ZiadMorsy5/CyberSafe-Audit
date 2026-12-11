@@ -209,25 +209,17 @@
     :focus-visible { outline: 2px solid var(--accent-primary); outline-offset: 2px; }
     .touch-target { min-height: 42px; min-width: 42px; }
 
-    /* Circular White Wolf Team Logo Button */
-    #teamLogoBtn {
+    /* Circular White Wolf Team Logo */
+    #teamLogoBox {
       width: 44px;
       height: 44px;
       border-radius: 9999px;
-      padding: 0;
       overflow: hidden;
-      cursor: pointer;
       border: 2px solid var(--border-strong);
       background-color: #090d16;
       box-shadow: var(--shadow-sm);
       flex-shrink: 0;
     }
-    #teamLogoBtn:hover {
-      transform: scale(1.06);
-      border-color: var(--accent-primary);
-      box-shadow: 0 0 0 3px var(--accent-primary-soft);
-    }
-    #teamLogoBtn:active { transform: scale(0.98); }
 
     /* Semantic Risk Badges */
     .risk-low { color: var(--risk-low-fg); background-color: var(--risk-low-bg); border-color: var(--risk-low-border); }
@@ -316,46 +308,9 @@
       <div class="flex flex-wrap items-center justify-between gap-3">
         <!-- Start: Circular White Wolf Team Logo + Title -->
         <div class="flex items-center gap-3 min-w-0">
-          <button type="button" id="teamLogoBtn" onclick="openAdminModal()" aria-label="White Wolf Team Logo Settings" title="White Wolf Team">
-            <img id="teamLogoImg" alt="White Wolf Team Logo" class="hidden w-full h-full object-cover" />
-            <svg id="teamLogoFallback" class="w-full h-full" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <defs>
-                <linearGradient id="wwSilver" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#f1f5f9"/><stop offset="50%" stop-color="#94a3b8"/><stop offset="100%" stop-color="#475569"/>
-                </linearGradient>
-                <radialGradient id="wwBg" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stop-color="#0f2942"/><stop offset="100%" stop-color="#061222"/>
-                </radialGradient>
-              </defs>
-              <circle cx="60" cy="60" r="57" fill="#090d16" stroke="url(#wwSilver)" stroke-width="4.5"/>
-              <circle cx="60" cy="60" r="50" fill="url(#wwBg)" stroke="#38bdf8" stroke-width="1.3" stroke-opacity="0.8"/>
-              <g stroke="#38bdf8" stroke-width="1.2" fill="none" opacity="0.85">
-                <path d="M22 44 L32 44 L36 38"/><circle cx="22" cy="44" r="1.8" fill="#38bdf8"/>
-                <path d="M18 60 L29 60"/><circle cx="18" cy="60" r="1.8" fill="#38bdf8"/>
-                <path d="M23 76 L34 76 L39 82"/><circle cx="23" cy="76" r="1.8" fill="#38bdf8"/>
-                <path d="M98 44 L88 44 L84 38"/><circle cx="98" cy="44" r="1.8" fill="#38bdf8"/>
-                <path d="M102 60 L91 60"/><circle cx="102" cy="60" r="1.8" fill="#38bdf8"/>
-                <path d="M97 76 L86 76 L81 82"/><circle cx="97" cy="76" r="1.8" fill="#38bdf8"/>
-              </g>
-              <path d="M60 18 L92 30 V58 C92 78 77 92 60 100 C43 92 28 78 28 58 V30 Z" fill="#0b1d33" stroke="url(#wwSilver)" stroke-width="3.2"/>
-              <polygon points="41,25 49,42 36,47" fill="#f8fafc"/>
-              <polygon points="41,25 46,40 40,42" fill="#cbd5e1"/>
-              <polygon points="79,25 71,42 84,47" fill="#f8fafc"/>
-              <polygon points="79,25 74,40 80,42" fill="#cbd5e1"/>
-              <polygon points="49,42 60,36 71,42 60,56" fill="#ffffff"/>
-              <polygon points="36,47 49,42 52,60 32,62" fill="#e2e8f0"/>
-              <polygon points="84,47 71,42 68,60 88,62" fill="#e2e8f0"/>
-              <polygon points="32,62 52,60 47,78 39,72" fill="#cbd5e1"/>
-              <polygon points="88,62 68,60 73,78 81,72" fill="#cbd5e1"/>
-              <polygon points="52,60 60,56 68,60 65,76 60,82 55,76" fill="#f8fafc"/>
-              <polygon points="47,78 55,76 60,82 65,76 73,78 60,91" fill="#e2e8f0"/>
-              <polygon points="44,53 53,55 50,59 45,57" fill="#0f172a"/>
-              <polygon points="46,54.5 51,55.5 49.5,58" fill="#38bdf8"/>
-              <polygon points="76,53 67,55 70,59 75,57" fill="#0f172a"/>
-              <polygon points="74,54.5 69,55.5 70.5,58" fill="#38bdf8"/>
-              <polygon points="55,73 65,73 62,79 58,79" fill="#0f172a"/>
-            </svg>
-          </button>
+          <div id="teamLogoBox" title="White Wolf Team">
+            <img src="./logo.jpg" alt="White Wolf Team Logo" class="w-full h-full object-cover block" />
+          </div>
 
           <div class="min-w-0">
             <h1 id="nav-title" class="text-base sm:text-lg font-bold truncate">CyberSafe Audit</h1>
@@ -905,36 +860,6 @@
     <div data-i18n="footerEthics">100% Anonymous &amp; Ethical: No real phishing, no real passwords or personal data collected, no real organization names or links used.</div>
   </footer>
 
-  <!-- ========================================================================
-       TEAM LOGO SETTINGS MODAL (OPENED BY CLICKING CIRCULAR WHITE WOLF LOGO)
-       ======================================================================== -->
-  <dialog id="admin-dialog" aria-labelledby="admin-dialog-title" class="w-[92vw] max-w-md rounded-2xl p-0 m-auto">
-    <div class="px-5 py-4 border-b border-token flex items-center justify-between gap-4">
-      <div>
-        <h2 id="admin-dialog-title" class="text-base font-bold" data-i18n="adminTitle">White Wolf Team — Logo Settings</h2>
-        <p class="text-xs text-muted mt-0.5" data-i18n="adminSub">Upload a custom team logo or restore the default White Wolf emblem.</p>
-      </div>
-      <button type="button" onclick="closeAdminModal()" aria-label="Close" class="touch-target rounded-xl flex items-center justify-center surface-elevated hover:opacity-80">
-        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-      </button>
-    </div>
-
-    <div class="p-5 space-y-4">
-      <!-- Team Logo Settings -->
-      <div class="space-y-3">
-        <div class="text-xs font-bold uppercase tracking-wider text-muted" data-i18n="adminLogoSec">Team Logo (logo.jpg)</div>
-        <div class="flex items-center gap-2.5">
-          <label class="touch-target flex-1 inline-flex items-center justify-center gap-2 px-4 rounded-xl text-xs font-bold text-white cursor-pointer" style="background-color: var(--accent-primary);">
-            <span data-i18n="logoUploadBtn">Upload Custom logo.jpg</span>
-            <input id="logo-file-input" type="file" accept="image/*" class="hidden" onchange="handleLogoUpload(event)" />
-          </label>
-          <button type="button" onclick="clearCustomLogo()" class="touch-target px-3.5 rounded-xl text-xs font-semibold surface-elevated hover:opacity-90" data-i18n="logoResetBtn">
-            Reset Logo
-          </button>
-        </div>
-      </div>
-    </div>
-  </dialog>
 
   <!-- ========================================================================
        APPLICATION LOGIC & BILINGUAL ENGINE (ZERO ERRORS)
@@ -944,8 +869,7 @@
       theme: 'ww_csa_theme_v6',
       lang: 'ww_csa_lang_v6',
       logs: 'ww_csa_logs_v6',
-      risks: 'ww_csa_risks_v6',
-      logo: 'ww_csa_logo_v6'
+      risks: 'ww_csa_risks_v6'
     };
 
     /* ========================================================================
@@ -1415,111 +1339,6 @@
       try { document.execCommand('copy'); } catch (_) {}
       document.body.removeChild(ta);
       showToast(t().toasts.copied);
-    }
-
-    /* ========================================================================
-       LOGO & TEAM LOGO SETTINGS MODAL
-       ======================================================================== */
-    const adminDialog = document.getElementById('admin-dialog');
-
-    function showLogoImage() {
-      const img = document.getElementById('teamLogoImg');
-      const fallback = document.getElementById('teamLogoFallback');
-      if (!img || !fallback) return;
-      img.classList.remove('hidden');
-      img.style.display = 'block';
-      fallback.classList.add('hidden');
-      fallback.style.display = 'none';
-    }
-
-    function showLogoFallback() {
-      const img = document.getElementById('teamLogoImg');
-      const fallback = document.getElementById('teamLogoFallback');
-      if (!img || !fallback) return;
-      img.classList.add('hidden');
-      img.style.display = 'none';
-      fallback.classList.remove('hidden');
-      fallback.style.display = 'block';
-    }
-
-    function initTeamLogo() {
-      const img = document.getElementById('teamLogoImg');
-      if (!img) return;
-
-      const savedLogo = loadRaw(STORAGE_KEYS.logo, '');
-      if (savedLogo) {
-        img.onload = showLogoImage;
-        img.onerror = showLogoFallback;
-        img.src = savedLogo;
-        if (img.complete && img.naturalWidth > 0) showLogoImage();
-        return;
-      }
-
-      const candidates = [
-        './logo.jpg',
-        './Logo.jpg',
-        './logo.JPG',
-        './logo.jpeg',
-        './logo.png',
-        './assets/logo.jpg',
-        './assets/logo.png'
-      ];
-      let idx = 0;
-
-      function tryNext() {
-        if (idx >= candidates.length) {
-          showLogoFallback();
-          return;
-        }
-        const nextSrc = candidates[idx++] + '?v=' + Date.now();
-        img.onload = showLogoImage;
-        img.onerror = tryNext;
-        img.src = nextSrc;
-        if (img.complete && img.naturalWidth > 0) showLogoImage();
-      }
-
-      tryNext();
-    }
-
-    function openAdminModal() {
-      state.lastFocus = document.activeElement;
-      adminDialog.showModal();
-    }
-
-    function closeAdminModal() {
-      adminDialog.close();
-      if (state.lastFocus && typeof state.lastFocus.focus === 'function') state.lastFocus.focus();
-    }
-
-    adminDialog.addEventListener('click', (e) => {
-      if (e.target === adminDialog) closeAdminModal();
-    });
-
-    function handleLogoUpload(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        const dataUrl = e.target.result;
-        try { localStorage.setItem(STORAGE_KEYS.logo, dataUrl); } catch (_) {}
-        const img = document.getElementById('teamLogoImg');
-        img.onload = showLogoImage;
-        img.onerror = showLogoFallback;
-        img.src = dataUrl;
-        if (img.complete && img.naturalWidth > 0) showLogoImage();
-        closeAdminModal();
-        showToast(t().toasts.logoSaved);
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function clearCustomLogo() {
-      try { localStorage.removeItem(STORAGE_KEYS.logo); } catch (_) {}
-      document.getElementById('logo-file-input').value = '';
-      showLogoFallback();
-      initTeamLogo();
-      closeAdminModal();
-      showToast(t().toasts.logoReset);
     }
 
     /* ========================================================================
@@ -2359,7 +2178,6 @@ Write-Host "Success! Your original Windows settings have been fully restored." -
        INITIALIZE APPLICATION
        ======================================================================== */
     window.addEventListener('DOMContentLoaded', () => {
-      initTeamLogo();
       applyTheme(state.theme);
       generateSecret(false);
       applyLanguage(state.lang);
