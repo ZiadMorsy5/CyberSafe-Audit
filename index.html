@@ -1,0 +1,2326 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CyberSafe Audit — Problem 2: Unsafe Digital Behaviour</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN SYSTEM TOKENS (Cybersecurity SaaS Dashboard: Light & Dark Mode)
+       ========================================================================== */
+    :root,
+    [data-theme="light"] {
+      color-scheme: light;
+      --bg-canvas: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-elevated: #f1f5f9;
+      --border-subtle: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-primary: #0f172a;
+      --text-muted: #475569;
+      --accent-primary: #0284c7;
+      --accent-primary-hover: #0369a1;
+      --accent-primary-soft: #e0f2fe;
+      --accent-secondary: #0ea5e9;
+      --accent-secondary-soft: #f0f9ff;
+      --code-bg: #0f172a;
+      --code-fg: #e2e8f0;
+
+      /* 5-Tier Semantic Risk Palette */
+      --risk-low-fg: #166534;
+      --risk-low-bg: #dcfce7;
+      --risk-low-border: #bbf7d0;
+      --risk-low-solid: #16a34a;
+
+      --risk-medium-fg: #854d0e;
+      --risk-medium-bg: #fef9c3;
+      --risk-medium-border: #fef08a;
+      --risk-medium-solid: #ca8a04;
+
+      --risk-medhigh-fg: #9a3412;
+      --risk-medhigh-bg: #ffedd5;
+      --risk-medhigh-border: #fed7aa;
+      --risk-medhigh-solid: #f97316;
+
+      --risk-high-fg: #9f1239;
+      --risk-high-bg: #ffe4e6;
+      --risk-high-border: #fecdd3;
+      --risk-high-solid: #e11d48;
+
+      --risk-critical-fg: #7f1d1d;
+      --risk-critical-bg: #fee2e2;
+      --risk-critical-border: #fca5a5;
+      --risk-critical-solid: #dc2626;
+
+      --shadow-sm: 0 1px 2px 0 rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 6px 20px -4px rgba(15, 23, 42, 0.08);
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --bg-canvas: #0b1120;
+      --bg-surface: #111827;
+      --bg-elevated: #1e293b;
+      --border-subtle: #1e293b;
+      --border-strong: #334155;
+      --text-primary: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent-primary: #38bdf8;
+      --accent-primary-hover: #7dd3fc;
+      --accent-primary-soft: rgba(56, 189, 248, 0.14);
+      --accent-secondary: #0ea5e9;
+      --accent-secondary-soft: rgba(14, 165, 233, 0.14);
+      --code-bg: #020617;
+      --code-fg: #e2e8f0;
+
+      --risk-low-fg: #86efac;
+      --risk-low-bg: rgba(22, 163, 74, 0.16);
+      --risk-low-border: rgba(22, 163, 74, 0.42);
+      --risk-low-solid: #22c55e;
+
+      --risk-medium-fg: #fde047;
+      --risk-medium-bg: rgba(202, 138, 4, 0.16);
+      --risk-medium-border: rgba(202, 138, 4, 0.42);
+      --risk-medium-solid: #eab308;
+
+      --risk-medhigh-fg: #fdba74;
+      --risk-medhigh-bg: rgba(249, 115, 22, 0.16);
+      --risk-medhigh-border: rgba(249, 115, 22, 0.42);
+      --risk-medhigh-solid: #fb923c;
+
+      --risk-high-fg: #fda4af;
+      --risk-high-bg: rgba(225, 29, 72, 0.18);
+      --risk-high-border: rgba(225, 29, 72, 0.45);
+      --risk-high-solid: #f43f5e;
+
+      --risk-critical-fg: #fca5a5;
+      --risk-critical-bg: rgba(220, 38, 38, 0.24);
+      --risk-critical-border: rgba(239, 68, 68, 0.55);
+      --risk-critical-solid: #ef4444;
+
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.4);
+      --shadow-md: 0 8px 28px -4px rgba(0, 0, 0, 0.55);
+    }
+
+    /* ==========================================================================
+       2. TYPOGRAPHY & RTL / LTR ADAPTATION
+       ========================================================================== */
+    html { font-size: 16px; scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      margin: 0;
+    }
+
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+      letter-spacing: -0.015em;
+    }
+
+    html[lang="ar"] body,
+    html[lang="ar"] h1,
+    html[lang="ar"] h2,
+    html[lang="ar"] h3,
+    html[lang="ar"] h4,
+    html[lang="ar"] .font-heading,
+    html[lang="ar"] button,
+    html[lang="ar"] input,
+    html[lang="ar"] select {
+      font-family: 'Cairo', 'Inter', system-ui, sans-serif;
+      letter-spacing: 0;
+    }
+
+    /* Prevent Arabic badge/pill text (e.g., "ضعيفة") from clipping */
+    html[dir="rtl"] #pw-strength-badge,
+    html[dir="rtl"] .risk-low,
+    html[dir="rtl"] .risk-medium,
+    html[dir="rtl"] .risk-medhigh,
+    html[dir="rtl"] .risk-high,
+    html[dir="rtl"] .risk-critical {
+      font-family: 'Cairo', 'Inter', system-ui, sans-serif;
+      line-height: 1.5;
+      padding: 0.25rem 0.75rem;
+    }
+
+    /* Non-overlapping Flexbox Password Input Wrapper (LTR-locked for zero RTL overlap) */
+    .pw-flex-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      direction: ltr;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 0.75rem;
+      padding: 0.375rem 0.5rem 0.375rem 1rem;
+      transition: border-color 180ms ease, box-shadow 180ms ease;
+    }
+    .pw-flex-wrapper:focus-within {
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 3px var(--accent-primary-soft);
+    }
+    .pw-flex-wrapper input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      outline: none;
+      text-align: left;
+      direction: ltr;
+      padding: 0.375rem 0;
+      color: var(--text-primary);
+    }
+    .pw-flex-wrapper input:focus-visible {
+      outline: none;
+    }
+
+    .font-mono, .tabular-nums, pre, code {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .surface {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .surface-elevated {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .text-muted { color: var(--text-muted); }
+    .border-token { border-color: var(--border-subtle); }
+
+    button, [role="tab"], input, select, a {
+      transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, opacity 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    button:not(:disabled), [role="tab"], label[for] { cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--accent-primary); outline-offset: 2px; }
+    .touch-target { min-height: 42px; min-width: 42px; }
+
+    /* Circular White Wolf Team Logo Button */
+    #teamLogoBtn {
+      width: 44px;
+      height: 44px;
+      border-radius: 9999px;
+      padding: 0;
+      overflow: hidden;
+      cursor: pointer;
+      border: 2px solid var(--border-strong);
+      background-color: #090d16;
+      box-shadow: var(--shadow-sm);
+      flex-shrink: 0;
+    }
+    #teamLogoBtn:hover {
+      transform: scale(1.06);
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 3px var(--accent-primary-soft);
+    }
+    #teamLogoBtn:active { transform: scale(0.98); }
+
+    /* Semantic Risk Badges */
+    .risk-low { color: var(--risk-low-fg); background-color: var(--risk-low-bg); border-color: var(--risk-low-border); }
+    .risk-medium { color: var(--risk-medium-fg); background-color: var(--risk-medium-bg); border-color: var(--risk-medium-border); }
+    .risk-medhigh { color: var(--risk-medhigh-fg); background-color: var(--risk-medhigh-bg); border-color: var(--risk-medhigh-border); }
+    .risk-high { color: var(--risk-high-fg); background-color: var(--risk-high-bg); border-color: var(--risk-high-border); }
+    .risk-critical { color: var(--risk-critical-fg); background-color: var(--risk-critical-bg); border-color: var(--risk-critical-border); }
+
+    /* Native Dialog */
+    dialog {
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-md);
+    }
+    dialog::backdrop {
+      background-color: rgba(11, 17, 32, 0.72);
+      backdrop-filter: blur(3px);
+    }
+    dialog[open] { animation: dialogFade 180ms ease-out; }
+    @keyframes dialogFade {
+      from { opacity: 0; transform: translateY(8px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .gauge-arc { transition: stroke-dashoffset 320ms ease-out, stroke 220ms ease; }
+    .bar-fill { transition: width 420ms cubic-bezier(0.22, 1, 0.36, 1); }
+
+    /* Non-overlapping LTR Flexbox Wrapper for Password Input */
+    .pw-flex-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      direction: ltr;
+    }
+    .pw-flex-wrapper input {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+    .pw-flex-wrapper button {
+      flex-shrink: 0;
+    }
+
+    /* Prevent Arabic character clipping inside semantic badges */
+    html[lang="ar"] #pw-strength-badge,
+    html[lang="ar"] .risk-low,
+    html[lang="ar"] .risk-medium,
+    html[lang="ar"] .risk-medhigh,
+    html[lang="ar"] .risk-high,
+    html[lang="ar"] .risk-critical {
+      font-family: 'Cairo', 'Inter', system-ui, sans-serif;
+      line-height: 1.5;
+      padding-top: 0.25rem;
+      padding-bottom: 0.25rem;
+    }
+
+    /* Code Block Styling */
+    .code-panel {
+      background-color: var(--code-bg);
+      color: var(--code-fg);
+      border: 1px solid var(--border-strong);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="min-h-dvh flex flex-col">
+
+  <!-- Live Status Toast -->
+  <div id="toast-region" role="status" aria-live="polite" class="fixed bottom-5 end-5 z-50 pointer-events-none opacity-0 transition-opacity duration-200">
+    <div id="toast-message" class="rounded-xl px-4 py-3 text-sm font-medium shadow-md flex items-center gap-2.5" style="background-color: var(--text-primary); color: var(--bg-surface);"></div>
+  </div>
+
+  <!-- ========================================================================
+       CLEAN STICKY HEADER (LOGO + TITLE | ONLY LANG & THEME TOGGLES)
+       ======================================================================== -->
+  <header class="sticky top-4 z-30 px-4 sm:px-6">
+    <div class="max-w-7xl mx-auto surface rounded-2xl px-4 py-3 flex flex-col gap-3" style="box-shadow: var(--shadow-md);">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- Start: Circular White Wolf Team Logo + Title -->
+        <div class="flex items-center gap-3 min-w-0">
+          <button type="button" id="teamLogoBtn" onclick="openAdminModal()" aria-label="White Wolf Team Logo Settings" title="White Wolf Team">
+            <img id="teamLogoImg" src="logo.jpg" alt="White Wolf Team Logo" class="hidden w-full h-full object-cover" />
+            <svg id="teamLogoFallback" class="w-full h-full" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="wwSilver" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#f1f5f9"/><stop offset="50%" stop-color="#94a3b8"/><stop offset="100%" stop-color="#475569"/>
+                </linearGradient>
+                <radialGradient id="wwBg" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#0f2942"/><stop offset="100%" stop-color="#061222"/>
+                </radialGradient>
+              </defs>
+              <circle cx="60" cy="60" r="57" fill="#090d16" stroke="url(#wwSilver)" stroke-width="4.5"/>
+              <circle cx="60" cy="60" r="50" fill="url(#wwBg)" stroke="#38bdf8" stroke-width="1.3" stroke-opacity="0.8"/>
+              <g stroke="#38bdf8" stroke-width="1.2" fill="none" opacity="0.85">
+                <path d="M22 44 L32 44 L36 38"/><circle cx="22" cy="44" r="1.8" fill="#38bdf8"/>
+                <path d="M18 60 L29 60"/><circle cx="18" cy="60" r="1.8" fill="#38bdf8"/>
+                <path d="M23 76 L34 76 L39 82"/><circle cx="23" cy="76" r="1.8" fill="#38bdf8"/>
+                <path d="M98 44 L88 44 L84 38"/><circle cx="98" cy="44" r="1.8" fill="#38bdf8"/>
+                <path d="M102 60 L91 60"/><circle cx="102" cy="60" r="1.8" fill="#38bdf8"/>
+                <path d="M97 76 L86 76 L81 82"/><circle cx="97" cy="76" r="1.8" fill="#38bdf8"/>
+              </g>
+              <path d="M60 18 L92 30 V58 C92 78 77 92 60 100 C43 92 28 78 28 58 V30 Z" fill="#0b1d33" stroke="url(#wwSilver)" stroke-width="3.2"/>
+              <polygon points="41,25 49,42 36,47" fill="#f8fafc"/>
+              <polygon points="41,25 46,40 40,42" fill="#cbd5e1"/>
+              <polygon points="79,25 71,42 84,47" fill="#f8fafc"/>
+              <polygon points="79,25 74,40 80,42" fill="#cbd5e1"/>
+              <polygon points="49,42 60,36 71,42 60,56" fill="#ffffff"/>
+              <polygon points="36,47 49,42 52,60 32,62" fill="#e2e8f0"/>
+              <polygon points="84,47 71,42 68,60 88,62" fill="#e2e8f0"/>
+              <polygon points="32,62 52,60 47,78 39,72" fill="#cbd5e1"/>
+              <polygon points="88,62 68,60 73,78 81,72" fill="#cbd5e1"/>
+              <polygon points="52,60 60,56 68,60 65,76 60,82 55,76" fill="#f8fafc"/>
+              <polygon points="47,78 55,76 60,82 65,76 73,78 60,91" fill="#e2e8f0"/>
+              <polygon points="44,53 53,55 50,59 45,57" fill="#0f172a"/>
+              <polygon points="46,54.5 51,55.5 49.5,58" fill="#38bdf8"/>
+              <polygon points="76,53 67,55 70,59 75,57" fill="#0f172a"/>
+              <polygon points="74,54.5 69,55.5 70.5,58" fill="#38bdf8"/>
+              <polygon points="55,73 65,73 62,79 58,79" fill="#0f172a"/>
+            </svg>
+          </button>
+
+          <div class="min-w-0">
+            <h1 id="nav-title" class="text-base sm:text-lg font-bold truncate">CyberSafe Audit</h1>
+            <p id="nav-subtitle" class="text-xs text-muted truncate">HITU • Cybersecurity • Health &amp; Safety (Problem 2)</p>
+          </div>
+        </div>
+
+        <!-- End: ONLY Language Toggle & Theme Toggle -->
+        <div class="flex items-center gap-2">
+          <button type="button" id="lang-toggle-btn" onclick="toggleLanguage()" aria-label="Switch Language"
+            class="touch-target inline-flex items-center justify-center gap-2 px-3.5 rounded-xl text-sm font-semibold surface-elevated hover:opacity-90">
+            <svg class="w-4 h-4 shrink-0" style="color: var(--accent-primary);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>
+            </svg>
+            <span id="lang-label">العربية</span>
+          </button>
+
+          <button type="button" id="theme-toggle-btn" onclick="toggleTheme()" aria-label="Toggle Theme"
+            class="touch-target inline-flex items-center justify-center gap-2 px-3.5 rounded-xl text-sm font-semibold surface-elevated hover:opacity-90">
+            <svg id="theme-icon-sun" class="w-4 h-4 hidden shrink-0" style="color: #eab308;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+            </svg>
+            <svg id="theme-icon-moon" class="w-4 h-4 shrink-0" style="color: var(--accent-primary);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+            </svg>
+            <span id="theme-label">Dark Mode</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 5 Accessible Tabs -->
+      <nav aria-label="Dashboard Sections" class="overflow-x-auto -mx-1 px-1 pt-2 border-t border-token">
+        <div role="tablist" aria-label="CyberSafe Audit Views" class="flex items-center gap-1.5 min-w-max">
+          <button type="button" role="tab" id="tab-audit" aria-selected="true" aria-controls="panel-audit" tabindex="0"
+            class="tab-btn touch-target inline-flex items-center gap-2 px-3.5 rounded-xl text-sm font-medium">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+            <span data-i18n="tab1">Self-Audit &amp; Live Lab Log</span>
+          </button>
+
+          <button type="button" role="tab" id="tab-tools" aria-selected="false" aria-controls="panel-tools" tabindex="-1"
+            class="tab-btn touch-target inline-flex items-center gap-2 px-3.5 rounded-xl text-sm font-medium">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+            <span data-i18n="tab2">Protection Tools</span>
+          </button>
+
+          <button type="button" role="tab" id="tab-matrix" aria-selected="false" aria-controls="panel-matrix" tabindex="-1"
+            class="tab-btn touch-target inline-flex items-center gap-2 px-3.5 rounded-xl text-sm font-medium">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+            <span data-i18n="tab3">Risk Matrix (5×5)</span>
+          </button>
+
+          <button type="button" role="tab" id="tab-controls" aria-selected="false" aria-controls="panel-controls" tabindex="-1"
+            class="tab-btn touch-target inline-flex items-center gap-2 px-3.5 rounded-xl text-sm font-medium">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+            <span data-i18n="tab4">Controls &amp; Safety Signs</span>
+          </button>
+
+          <button type="button" role="tab" id="tab-roster" aria-selected="false" aria-controls="panel-roster" tabindex="-1"
+            class="tab-btn touch-target inline-flex items-center gap-2 px-3.5 rounded-xl text-sm font-medium">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span data-i18n="tab5">Q&amp;A &amp; Team Roster</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       MAIN CONTENT CONTAINER
+       ======================================================================== -->
+  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 pt-8 pb-16 flex-1 space-y-8">
+
+    <!-- ======================================================================
+         TAB 1: SELF-AUDIT & LIVE LAB LOG
+         ====================================================================== -->
+    <section id="panel-audit" role="tabpanel" aria-labelledby="tab-audit" class="space-y-6">
+      <!-- Course / Hazard Overview Strip -->
+      <div class="surface rounded-2xl p-5 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold" style="background-color: var(--accent-primary-soft); color: var(--accent-primary);" data-i18n="badgeHazard">
+                Information Security &amp; Organizational Hazard
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold font-mono surface-elevated" data-i18n="badgeLectures">
+                Lectures: 2, 3, 7, 9, 10
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold border risk-low" data-i18n="badgePrivacy">
+                100% Anonymous — No Real Passwords or Personal Data Collected
+              </span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-bold" data-i18n="overviewTitle">Problem 2: Unsafe Digital Behaviour</h2>
+            <p class="text-sm text-muted" data-i18n="overviewDesc">
+              Helwan International Technological University (HITU) — Faculty of Technology in Cairo • Second Year Cybersecurity • Health and Safety (Eng. Mohamed Ahmed Fikry, 2026/2027) • White Wolf Team.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Self-Audit Checklist + Live Risk Gauge -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left: 6 Habits + Root Cause + Log Button -->
+        <div class="lg:col-span-7 surface rounded-2xl p-6 space-y-5">
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <h3 class="text-lg font-bold" data-i18n="auditTitle">Anonymous Digital Hygiene Self-Audit</h3>
+              <p class="text-sm text-muted" data-i18n="auditSubtitle">Select any unsafe habits you currently practice, choose the main reason, and log your anonymous session.</p>
+            </div>
+            <button type="button" onclick="clearSelfAudit()" class="touch-target px-3.5 rounded-xl text-xs font-semibold surface-elevated hover:opacity-90 shrink-0" data-i18n="clearAll">
+              Clear
+            </button>
+          </div>
+
+          <!-- 6 Unsafe Habits -->
+          <div id="self-audit-list" class="space-y-2.5"></div>
+
+          <!-- Root Cause Radio Pills -->
+          <div class="pt-4 border-t border-token space-y-2.5">
+            <div class="text-sm font-bold" data-i18n="rootCauseTitle">Primary Root Cause (Why do you keep these habits?)</div>
+            <div id="root-cause-pills" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" role="radiogroup" aria-label="Root Cause"></div>
+          </div>
+
+          <!-- Log Anonymous Session Button -->
+          <div class="pt-2">
+            <button type="button" onclick="logAnonymousAudit()"
+              class="touch-target w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-bold text-white shadow-sm hover:opacity-95"
+              style="background-color: var(--accent-primary);">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+              <span data-i18n="logAuditBtn">Log Anonymous Self-Audit</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Live SVG Semicircular Risk Gauge & Instant Recommendations -->
+        <div class="lg:col-span-5 surface rounded-2xl p-6 space-y-5">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-lg font-bold" data-i18n="scorecardTitle">Live Personal Risk Gauge</h3>
+            <span id="audit-tier-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold border risk-low">Low</span>
+          </div>
+
+          <div class="flex flex-col items-center justify-center pt-1">
+            <svg class="w-56 h-32" viewBox="0 0 200 115" role="img" aria-label="Personal Digital Risk Exposure Gauge">
+              <path d="M 20 98 A 80 80 0 0 1 180 98" fill="none" stroke="var(--border-subtle)" stroke-width="16" stroke-linecap="round" />
+              <path id="gauge-progress-arc" class="gauge-arc" d="M 20 98 A 80 80 0 0 1 180 98" fill="none" stroke="var(--risk-low-solid)" stroke-width="16" stroke-linecap="round"
+                stroke-dasharray="251.33" stroke-dashoffset="251.33" />
+              <text id="gauge-score-text" x="100" y="84" text-anchor="middle" font-size="34" font-weight="700" class="font-mono" fill="var(--text-primary)">0</text>
+              <text id="gauge-label-text" x="100" y="104" text-anchor="middle" font-size="10" font-weight="600" fill="var(--text-muted)">RISK EXPOSURE / 100</text>
+            </svg>
+            <p id="audit-tier-desc" class="text-xs text-muted text-center max-w-xs mt-1"></p>
+          </div>
+
+          <div class="pt-4 border-t border-token space-y-3">
+            <h4 class="text-sm font-bold" data-i18n="remediationTitle">Instant Personalized Recommendations</h4>
+            <div id="audit-remediation-list" class="space-y-2 text-sm"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DYNAMIC LAB OBSERVATION SUMMARY CARD (100% LIVE FROM LOCALSTORAGE) -->
+      <div class="surface rounded-2xl p-6 space-y-6 border-s-4" style="border-inline-start-color: var(--accent-primary);">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0" style="background-color: var(--accent-primary-soft); color: var(--accent-primary);">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold" data-i18n="labSummaryTitle">Live Lab Observation Summary</h3>
+              <p class="text-xs text-muted" data-i18n="labSummarySub">Dynamically computed in real time from logged anonymous sessions.</p>
+            </div>
+          </div>
+          <span id="live-sessions-badge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold font-mono" style="background-color: var(--accent-primary-soft); color: var(--accent-primary);">
+            10 Anonymous Sessions Logged
+          </span>
+        </div>
+
+        <!-- Dynamic Generated Summary Paragraph -->
+        <div id="dynamic-lab-paragraph" class="surface-elevated rounded-xl p-4 text-sm leading-relaxed"></div>
+
+        <!-- Live Progress Bars: 6 Habits + 3 Root Causes -->
+        <div id="dynamic-lab-bars" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-7 space-y-3">
+            <h4 class="text-sm font-bold" data-i18n="liveHabitsChartTitle">Observed Unsafe Habits Frequency</h4>
+            <div id="live-habits-bars" class="space-y-3"></div>
+          </div>
+          <div class="lg:col-span-5 space-y-3">
+            <h4 class="text-sm font-bold" data-i18n="liveCausesChartTitle">Reported Root Causes</h4>
+            <div id="live-causes-bars" class="space-y-3"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TAB 2: PROTECTION TOOLS (REAL CODING SOLUTION FOR BONUS!)
+         ====================================================================== -->
+    <section id="panel-tools" role="tabpanel" aria-labelledby="tab-tools" hidden class="space-y-8">
+      <div>
+        <h2 class="text-2xl font-bold" data-i18n="toolsPageTitle">Practical Cybersecurity Protection Tools</h2>
+        <p class="text-sm text-muted mt-0.5" data-i18n="toolsPageSub">
+          Functional coding solutions addressing Problem 2 directly: offline password hygiene analysis &amp; generation, plus reversible Windows technical hardening scripts.
+        </p>
+      </div>
+
+      <!-- TOOL A: OFFLINE PASSWORD HYGIENE ANALYZER & GENERATOR -->
+      <div class="surface rounded-2xl p-6 space-y-6">
+        <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-token">
+          <div>
+            <div class="font-mono text-xs font-bold uppercase tracking-wider" style="color: var(--accent-primary);" data-i18n="toolABadge">TOOL A • PASSWORD HYGIENE</div>
+            <h3 class="text-xl font-bold mt-0.5" data-i18n="toolATitle">Offline Password Hygiene Analyzer &amp; Generator</h3>
+          </div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold border risk-low">
+            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span data-i18n="toolAPrivacy">Runs 100% locally in your browser — nothing is saved or transmitted.</span>
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Analyzer Column -->
+          <div class="lg:col-span-6 space-y-4">
+            <label for="pw-input" class="block text-sm font-bold" data-i18n="pwTestLabel">Test a Sample / Made-Up Password</label>
+            <div class="pw-flex-wrapper rounded-xl px-2 py-1.5 surface-elevated border border-token" dir="ltr">
+              <input id="pw-input" type="password" autocomplete="off" spellcheck="false" oninput="analyzePassword()"
+                placeholder="Type a sample password to test..."
+                class="bg-transparent px-2.5 py-2 text-sm font-mono focus:outline-none" dir="ltr" />
+              <button type="button" id="pw-eye-btn" onclick="togglePasswordVisibility()"
+                class="px-3 py-1.5 rounded-lg text-xs font-semibold surface hover:opacity-80" data-i18n="showBtn">
+                Show
+              </button>
+            </div>
+
+            <!-- Strength Meter -->
+            <div class="space-y-2">
+              <div class="flex items-center justify-between text-xs font-semibold">
+                <span data-i18n="pwStrengthLabel">Password Strength</span>
+                <span id="pw-strength-badge" class="px-2.5 py-1 rounded-md border font-mono risk-low">—</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full overflow-hidden surface-elevated">
+                <div id="pw-strength-bar" class="h-full rounded-full bar-fill" style="width: 0%; background-color: var(--accent-primary);"></div>
+              </div>
+            </div>
+
+            <!-- Entropy & Crack Time -->
+            <div class="grid grid-cols-2 gap-3">
+              <div class="surface-elevated rounded-xl p-3">
+                <div class="text-xs text-muted" data-i18n="pwEntropyLabel">Calculated Entropy</div>
+                <div id="pw-entropy-val" class="text-lg font-bold font-mono mt-0.5">0 bits</div>
+              </div>
+              <div class="surface-elevated rounded-xl p-3">
+                <div class="text-xs text-muted" data-i18n="pwCrackLabel">Est. Offline Crack Time</div>
+                <div id="pw-crack-val" class="text-sm font-bold font-mono mt-1">—</div>
+              </div>
+            </div>
+
+            <!-- 6 Checklist Indicators -->
+            <div id="pw-checklist" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs"></div>
+          </div>
+
+          <!-- Cryptographic Generator Column -->
+          <div class="lg:col-span-6 surface-elevated rounded-2xl p-5 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <h4 class="text-sm font-bold" data-i18n="pwGenTitle">Cryptographic Generator (Web Crypto API)</h4>
+              <span class="font-mono text-[11px] text-muted">crypto.getRandomValues()</span>
+            </div>
+
+            <!-- Mode Toggle -->
+            <div class="grid grid-cols-2 gap-2 p-1 rounded-xl surface">
+              <button type="button" id="gen-mode-random" onclick="setGenMode('random')" class="py-2 px-3 rounded-lg text-xs font-bold" data-i18n="genModeRandom">
+                Strong Password
+              </button>
+              <button type="button" id="gen-mode-passphrase" onclick="setGenMode('passphrase')" class="py-2 px-3 rounded-lg text-xs font-bold" data-i18n="genModePassphrase">
+                Memorable Passphrase
+              </button>
+            </div>
+
+            <!-- Random Options -->
+            <div id="gen-random-opts" class="space-y-3">
+              <div class="flex items-center justify-between text-xs font-semibold">
+                <label for="gen-length" data-i18n="genLenLabel">Password Length</label>
+                <span id="gen-length-val" class="font-mono font-bold" style="color: var(--accent-primary);">16</span>
+              </div>
+              <input id="gen-length" type="range" min="12" max="28" value="16" oninput="updateGenLength()" class="w-full accent-[var(--accent-primary)]" />
+              <div class="flex flex-wrap items-center gap-4 text-xs">
+                <label class="inline-flex items-center gap-2 cursor-pointer">
+                  <input id="gen-numbers" type="checkbox" checked onchange="generateSecret()" class="w-4 h-4 accent-[var(--accent-primary)]" />
+                  <span data-i18n="genOptNumbers">Include Numbers (0-9)</span>
+                </label>
+                <label class="inline-flex items-center gap-2 cursor-pointer">
+                  <input id="gen-symbols" type="checkbox" checked onchange="generateSecret()" class="w-4 h-4 accent-[var(--accent-primary)]" />
+                  <span data-i18n="genOptSymbols">Include Symbols (!@#$)</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Passphrase Info -->
+            <div id="gen-passphrase-opts" class="hidden text-xs text-muted p-3 rounded-xl surface" data-i18n="genPassphraseDesc">
+              Generates 4 cryptographically random words + a random 2-digit number + separator (easy to remember, high entropy).
+            </div>
+
+            <!-- Generated Output -->
+            <div class="p-3.5 rounded-xl surface border border-token flex items-center justify-between gap-2">
+              <code id="gen-output" class="text-sm font-bold break-all select-all" dir="ltr"></code>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="grid grid-cols-2 gap-2.5">
+              <button type="button" onclick="generateSecret(true)" class="touch-target px-4 rounded-xl text-xs font-bold text-white hover:opacity-95" style="background-color: var(--accent-primary);" data-i18n="genBtn">
+                Generate New
+              </button>
+              <button type="button" onclick="copyGeneratedSecret()" class="touch-target px-4 rounded-xl text-xs font-bold surface hover:opacity-90" data-i18n="copyBtn">
+                Copy
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TOOL B: REVERSIBLE LAB HARDENING SCRIPT GENERATOR -->
+      <div class="surface rounded-2xl p-6 space-y-6">
+        <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-token">
+          <div>
+            <div class="font-mono text-xs font-bold uppercase tracking-wider" style="color: var(--accent-primary);" data-i18n="toolBBadge">TOOL B • TECHNICAL CONTROLS WITH SAFE ROLLBACK</div>
+            <h3 class="text-xl font-bold mt-0.5" data-i18n="toolBTitle">Reversible Lab Hardening Script Generator (Auto-Lock &amp; USB)</h3>
+          </div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold border risk-low" data-i18n="toolBSafeBadge">
+            100% Reversible via Automatic JSON Backup
+          </span>
+        </div>
+
+        <!-- Interactive Configuration Controls -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="surface-elevated rounded-xl p-4 space-y-3">
+            <label class="flex items-center gap-2.5 text-sm font-bold cursor-pointer">
+              <input id="opt-autolock" type="checkbox" checked onchange="renderHardeningScripts()" class="w-4 h-4 accent-[var(--accent-primary)]" />
+              <span data-i18n="optAutoLock">Enforce Screen Auto-Lock</span>
+            </label>
+            <div class="space-y-1.5">
+              <label for="opt-timeout" class="block text-xs text-muted" data-i18n="optTimeoutLabel">Idle Timeout Duration</label>
+              <select id="opt-timeout" onchange="renderHardeningScripts()" class="w-full rounded-lg px-3 py-2 text-xs font-semibold surface border border-token">
+                <option value="1" data-i18n="t1">1 minute</option>
+                <option value="2" selected data-i18n="t2">2 minutes (Recommended)</option>
+                <option value="3" data-i18n="t3">3 minutes</option>
+                <option value="5" data-i18n="t5">5 minutes</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="surface-elevated rounded-xl p-4 space-y-2">
+            <label class="flex items-center gap-2.5 text-sm font-bold cursor-pointer">
+              <input id="opt-sleeplock" type="checkbox" checked onchange="renderHardeningScripts()" class="w-4 h-4 accent-[var(--accent-primary)]" />
+              <span data-i18n="optSleepLock">Lock Screen on Sleep / Resume</span>
+            </label>
+            <p class="text-xs text-muted" data-i18n="optSleepDesc">Requires Windows password/PIN immediately when waking from sleep or screensaver.</p>
+          </div>
+
+          <div class="surface-elevated rounded-xl p-4 space-y-2">
+            <label class="flex items-center gap-2.5 text-sm font-bold cursor-pointer">
+              <input id="opt-usbblock" type="checkbox" onchange="renderHardeningScripts()" class="w-4 h-4 accent-[var(--accent-primary)]" />
+              <span data-i18n="optUsbBlock">Block Unauthorized USB Storage</span>
+            </label>
+            <p class="text-xs text-muted" data-i18n="optUsbDesc">Sets USBSTOR Start=4 (Requires Admin — Optional for Lab PCs). Automatically restored by Revert script.</p>
+          </div>
+        </div>
+
+        <!-- Safety Rollback Note -->
+        <div class="rounded-xl p-4 border text-xs leading-relaxed flex items-start gap-3" style="background-color: var(--accent-secondary-soft); border-color: var(--accent-primary);">
+          <svg class="w-5 h-5 shrink-0 mt-0.5" style="color: var(--accent-primary);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          <p data-i18n="rollbackNote">
+            How Safe Rollback Works: Running the Apply script first saves your exact current Windows power, screensaver, lock, and USB settings to Desktop\CyberSafe_Backup.json (without overwriting an existing backup). Running the Restore script reads that JSON file and reverts your PC back to its exact original state.
+          </p>
+        </div>
+
+        <!-- Two Synchronized PowerShell Scripts Side-by-Side -->
+        <div class="grid grid-cols-1 xl:grid-cols-2 gap-5">
+          <!-- Script 1: Apply + Auto-Backup -->
+          <div class="rounded-2xl overflow-hidden border border-token flex flex-col">
+            <div class="px-4 py-3 surface-elevated border-b border-token flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div class="text-xs font-bold" data-i18n="script1Title">1. Apply + Auto-Backup Script</div>
+                <div class="font-mono text-[11px] text-muted">Apply-CyberSafeHardening.ps1</div>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="copyScript('apply')" class="px-3 py-1.5 rounded-lg text-xs font-semibold surface hover:opacity-85" data-i18n="copyScriptBtn">Copy Script</button>
+                <button type="button" onclick="downloadScript('apply')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-white hover:opacity-90" style="background-color: var(--accent-primary);" data-i18n="downloadPs1Btn">Download .ps1</button>
+              </div>
+            </div>
+            <pre id="script-apply-code" class="code-panel p-4 text-[11px] leading-relaxed overflow-x-auto max-h-80 flex-1 m-0" dir="ltr"></pre>
+          </div>
+
+          <!-- Script 2: Revert / Restore Original Settings -->
+          <div class="rounded-2xl overflow-hidden border border-token flex flex-col">
+            <div class="px-4 py-3 surface-elevated border-b border-token flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div class="text-xs font-bold" data-i18n="script2Title">2. Revert / Restore Original Settings Script</div>
+                <div class="font-mono text-[11px] text-muted">Restore-OriginalSettings.ps1</div>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="copyScript('restore')" class="px-3 py-1.5 rounded-lg text-xs font-semibold surface hover:opacity-85" data-i18n="copyScriptBtn">Copy Script</button>
+                <button type="button" onclick="downloadScript('restore')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-white hover:opacity-90" style="background-color: var(--risk-low-solid);" data-i18n="downloadPs1Btn">Download .ps1</button>
+              </div>
+            </div>
+            <pre id="script-restore-code" class="code-panel p-4 text-[11px] leading-relaxed overflow-x-auto max-h-80 flex-1 m-0" dir="ltr"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TAB 3: RISK MATRIX (5x5)
+         ====================================================================== -->
+    <section id="panel-matrix" role="tabpanel" aria-labelledby="tab-matrix" hidden class="space-y-6">
+      <div class="surface rounded-2xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-bold" data-i18n="matrixTitle">Risk Assessment &amp; 5×5 Matrix</h2>
+          <p class="text-sm text-muted mt-0.5" data-i18n="matrixSubtitle">Adjust Likelihood (L: 1–5) and Severity (S: 1–5) to recalculate Risk = L × S and dynamically rank the Top 3 Highest-Risk Habits.</p>
+        </div>
+        <div class="surface-elevated rounded-xl px-4 py-2.5 font-mono text-xs sm:text-sm font-semibold shrink-0 flex items-center gap-2">
+          <span style="color: var(--accent-primary);" data-i18n="formulaLabel">Formula:</span>
+          <span dir="ltr">Risk = Likelihood (L) × Severity (S)</span>
+        </div>
+      </div>
+
+      <!-- Top 3 Spotlight -->
+      <div id="top3-spotlight-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+        <!-- 5x5 Heatmap -->
+        <div class="xl:col-span-5 surface rounded-2xl p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-base font-bold" data-i18n="heatmapTitle">Interactive 5×5 Heatmap</h3>
+            <div id="matrix-legend" class="flex flex-wrap items-center gap-1 text-[10px] font-semibold"></div>
+          </div>
+
+          <div class="flex items-center gap-2.5" dir="ltr">
+            <div id="axis-likelihood" class="text-xs font-semibold text-muted -rotate-90 w-4 text-center whitespace-nowrap select-none" aria-hidden="true">Likelihood (5→1) ↑</div>
+            <div class="flex-1">
+              <div id="heatmap-grid" class="grid grid-cols-5 gap-1.5" role="grid" aria-label="5 by 5 Risk Matrix"></div>
+              <div class="grid grid-cols-5 gap-1.5 mt-2 text-center text-xs font-mono text-muted" aria-hidden="true">
+                <div>1</div><div>2</div><div>3</div><div>4</div><div>5</div>
+              </div>
+              <div id="axis-severity" class="text-center text-xs font-semibold text-muted mt-1" aria-hidden="true">Severity (1→5) →</div>
+            </div>
+          </div>
+
+          <div id="matrix-inspector" class="surface-elevated rounded-xl p-4 text-sm space-y-1.5"></div>
+        </div>
+
+        <!-- Risk Register Table -->
+        <div class="xl:col-span-7 surface rounded-2xl overflow-hidden">
+          <div class="px-5 py-4 border-b border-token flex items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base font-bold" data-i18n="registerTitle">Interactive Risk Register</h3>
+              <p class="text-xs text-muted" data-i18n="registerSub">Hover or click any habit row to highlight its coordinate on the 5×5 matrix.</p>
+            </div>
+            <button type="button" onclick="resetRiskRegister()" class="touch-target px-3.5 rounded-xl text-xs font-semibold surface-elevated hover:opacity-90 shrink-0" data-i18n="resetDefaults">
+              Reset Defaults
+            </button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-start border-collapse min-w-[580px]">
+              <thead>
+                <tr class="border-b border-token text-xs font-semibold text-muted" style="background-color: var(--bg-elevated);">
+                  <th scope="col" class="py-3 px-4 text-start" data-i18n="thHabit">Habit &amp; Course Reference</th>
+                  <th scope="col" class="py-3 px-2 w-24 text-center" data-i18n="thLikelihood">L (1–5)</th>
+                  <th scope="col" class="py-3 px-2 w-24 text-center" data-i18n="thSeverity">S (1–5)</th>
+                  <th scope="col" class="py-3 px-4 w-40 text-end" data-i18n="thRisk">Risk (L×S)</th>
+                </tr>
+              </thead>
+              <tbody id="risk-register-body" class="divide-y divide-[var(--border-subtle)] text-sm"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TAB 4: CONTROLS & SAFETY SIGNS
+         ====================================================================== -->
+    <section id="panel-controls" role="tabpanel" aria-labelledby="tab-controls" hidden class="space-y-8">
+      <div>
+        <h2 class="text-2xl font-bold" data-i18n="controlsTitle">Hierarchy of Controls &amp; Lab Safety Signs</h2>
+        <p class="text-sm text-muted mt-0.5" data-i18n="controlsSub">
+          Five-tier occupational control hierarchy applied to cybersecurity, paired with ISO 7010-inspired laboratory safety signage.
+        </p>
+      </div>
+
+      <div class="surface rounded-2xl p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-token">
+          <h3 class="text-base font-bold" data-i18n="hocTitle">5-Level Hierarchy of Controls</h3>
+          <span class="text-xs font-mono text-muted" data-i18n="hocOrder">Most Effective (1) → Least Effective (5)</span>
+        </div>
+        <div id="hoc-list" class="space-y-3"></div>
+      </div>
+
+      <div class="space-y-4">
+        <div>
+          <h3 class="text-lg font-bold" data-i18n="signsTitle">ISO 7010-Inspired Cybersecurity Lab Safety Signs</h3>
+          <p class="text-sm text-muted" data-i18n="signsSub">Workplace signage modelled on international occupational safety standards (Mandatory, Prohibition, Warning).</p>
+        </div>
+        <div id="iso-signs-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TAB 5: Q&A & TEAM ROSTER
+         ====================================================================== -->
+    <section id="panel-roster" role="tabpanel" aria-labelledby="tab-roster" hidden class="space-y-8">
+      <div>
+        <h2 class="text-2xl font-bold" data-i18n="rosterPageTitle">Problem 2 Q&amp;A &amp; White Wolf Team Roster</h2>
+        <p class="text-sm text-muted mt-0.5" data-i18n="rosterPageSub">
+          Structured answers dynamically synced with your live Lab Observation Logger and 5×5 Risk Matrix, plus editable 10-student team roster.
+        </p>
+      </div>
+
+      <div id="qa-container" class="surface rounded-2xl divide-y divide-[var(--border-subtle)]"></div>
+
+      <div class="surface rounded-2xl overflow-hidden">
+        <div class="px-5 py-4 border-b border-token flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h3 class="text-base font-bold" data-i18n="rosterTableTitle">White Wolf Team — Team Roster</h3>
+              <span id="roster-count-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-lg text-xs font-bold font-mono" style="background-color: var(--accent-primary-soft); color: var(--accent-primary);">13 Members</span>
+            </div>
+            <p class="text-xs text-muted mt-0.5" data-i18n="rosterTableSub">Official White Wolf Team roster — HITU • Second Year, Cybersecurity.</p>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-start border-collapse min-w-[580px]">
+            <thead>
+              <tr class="border-b border-token text-xs font-semibold text-muted" style="background-color: var(--bg-elevated);">
+                <th scope="col" class="py-3 px-4 w-12 text-start">#</th>
+                <th scope="col" class="py-3 px-2 text-start" data-i18n="thName">Student Name</th>
+                <th scope="col" class="py-3 px-2 w-44 text-start" data-i18n="thId">Student ID</th>
+                <th scope="col" class="py-3 px-4 w-48 text-start" data-i18n="thRole">Role</th>
+              </tr>
+            </thead>
+            <tbody id="roster-tbody" class="divide-y divide-[var(--border-subtle)] text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Compliance Footer -->
+  <footer class="border-t border-token py-5 px-4 text-center text-xs text-muted space-y-1" style="background-color: var(--bg-surface);">
+    <div class="font-semibold" data-i18n="footerMain">CyberSafe Audit — White Wolf Team • Helwan International Technological University (HITU) • Health &amp; Safety (2026/2027)</div>
+    <div data-i18n="footerEthics">100% Anonymous &amp; Ethical: No real phishing, no real passwords or personal data collected, no real organization names or links used.</div>
+  </footer>
+
+  <!-- ========================================================================
+       TEAM LOGO SETTINGS MODAL (OPENED BY CLICKING CIRCULAR WHITE WOLF LOGO)
+       ======================================================================== -->
+  <dialog id="admin-dialog" aria-labelledby="admin-dialog-title" class="w-[92vw] max-w-md rounded-2xl p-0 m-auto">
+    <div class="px-5 py-4 border-b border-token flex items-center justify-between gap-4">
+      <div>
+        <h2 id="admin-dialog-title" class="text-base font-bold" data-i18n="adminTitle">White Wolf Team — Logo Settings</h2>
+        <p class="text-xs text-muted mt-0.5" data-i18n="adminSub">Upload a custom team logo or restore the default White Wolf emblem.</p>
+      </div>
+      <button type="button" onclick="closeAdminModal()" aria-label="Close" class="touch-target rounded-xl flex items-center justify-center surface-elevated hover:opacity-80">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+
+    <div class="p-5 space-y-4">
+      <!-- Team Logo Settings -->
+      <div class="space-y-3">
+        <div class="text-xs font-bold uppercase tracking-wider text-muted" data-i18n="adminLogoSec">Team Logo (logo.jpg)</div>
+        <div class="flex items-center gap-2.5">
+          <label class="touch-target flex-1 inline-flex items-center justify-center gap-2 px-4 rounded-xl text-xs font-bold text-white cursor-pointer" style="background-color: var(--accent-primary);">
+            <span data-i18n="logoUploadBtn">Upload Custom logo.jpg</span>
+            <input id="logo-file-input" type="file" accept="image/*" class="hidden" onchange="handleLogoUpload(event)" />
+          </label>
+          <button type="button" onclick="clearCustomLogo()" class="touch-target px-3.5 rounded-xl text-xs font-semibold surface-elevated hover:opacity-90" data-i18n="logoResetBtn">
+            Reset Logo
+          </button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ========================================================================
+       APPLICATION LOGIC & BILINGUAL ENGINE (ZERO ERRORS)
+       ======================================================================== -->
+  <script>
+    const STORAGE_KEYS = {
+      theme: 'ww_csa_theme_v6',
+      lang: 'ww_csa_lang_v6',
+      logs: 'ww_csa_logs_v6',
+      risks: 'ww_csa_risks_v6',
+      logo: 'ww_csa_logo_v6'
+    };
+
+    /* ========================================================================
+       COMPLETE BILINGUAL DICTIONARY (ENGLISH LTR & ARABIC RTL)
+       ======================================================================== */
+    const I18N = {
+      en: {
+        pageTitle: 'CyberSafe Audit — Problem 2: Unsafe Digital Behaviour',
+        navTitle: 'CyberSafe Audit',
+        navSubtitle: 'HITU • Cybersecurity • Health & Safety (Problem 2)',
+        langBtn: 'العربية',
+        darkMode: 'Dark Mode',
+        lightMode: 'Light Mode',
+        tab1: 'Self-Audit & Live Lab Log',
+        tab2: 'Protection Tools',
+        tab3: 'Risk Matrix (5×5)',
+        tab4: 'Controls & Safety Signs',
+        tab5: 'Q&A & Team Roster',
+        badgeHazard: 'Information Security & Organizational Hazard',
+        badgeLectures: 'Lectures: 2, 3, 7, 9, 10',
+        badgePrivacy: '100% Anonymous — No Real Passwords or Personal Data Collected',
+        overviewTitle: 'Problem 2: Unsafe Digital Behaviour',
+        overviewDesc: 'Helwan International Technological University (HITU) — Faculty of Technology in Cairo • Second Year Cybersecurity • Health and Safety (Eng. Mohamed Ahmed Fikry, 2026/2027) • White Wolf Team.',
+        auditTitle: 'Anonymous Digital Hygiene Self-Audit',
+        auditSubtitle: 'Select any unsafe habits you currently practice, choose the main reason, and log your anonymous session.',
+        clearAll: 'Clear',
+        rootCauseTitle: 'Primary Root Cause (Why do you keep these habits?)',
+        logAuditBtn: 'Log Anonymous Self-Audit',
+        scorecardTitle: 'Live Personal Risk Gauge',
+        gaugeLabel: 'RISK EXPOSURE / 100',
+        remediationTitle: 'Instant Personalized Recommendations',
+        noHabitsSelected: 'No unsafe habits selected. Your daily digital hygiene aligns with HITU Cybersecurity safety standards.',
+        labSummaryTitle: 'Live Lab Observation Summary',
+        labSummarySub: 'Dynamically computed in real time from logged anonymous sessions.',
+        sessionsLoggedSuffix: 'Anonymous Sessions Logged',
+        emptyLogPrompt: 'No anonymous sessions logged yet (N = 0). Select habits above and click "Log Anonymous Self-Audit" to record the first live observation.',
+        liveHabitsChartTitle: 'Observed Unsafe Habits Frequency',
+        liveCausesChartTitle: 'Reported Root Causes',
+        causes: {
+          convenience: 'Convenience',
+          time: 'Time Pressure',
+          knowledge: 'Lack of Knowledge'
+        },
+        tiers: {
+          low: { label: 'Low Risk', desc: 'Strong daily digital hygiene. Maintain MFA, unique passwords, and screen locking.' },
+          moderate: { label: 'Moderate Risk', desc: 'Moderate exposure. Convenience is beginning to override known security rules.' },
+          high: { label: 'High Risk', desc: 'High exposure to account takeover or data leakage. Apply technical controls promptly.' },
+          critical: { label: 'Critical Risk', desc: 'Critical exposure profile. Immediate password, MFA, and device security remediation required.' }
+        },
+        riskLevels: { low: 'Low', medium: 'Medium', medhigh: 'Medium-High', high: 'High', critical: 'Critical' },
+
+        // Tab 2: Protection Tools
+        toolsPageTitle: 'Practical Cybersecurity Protection Tools',
+        toolsPageSub: 'Functional coding solutions addressing Problem 2 directly: offline password hygiene analysis & generation, plus reversible Windows technical hardening scripts.',
+        toolABadge: 'TOOL A • PASSWORD HYGIENE',
+        toolATitle: 'Offline Password Hygiene Analyzer & Generator',
+        toolAPrivacy: 'Runs 100% locally in your browser — nothing is saved or transmitted.',
+        pwTestLabel: 'Test a Sample / Made-Up Password',
+        pwPlaceholder: 'Type a sample password to test...',
+        showBtn: 'Show',
+        hideBtn: 'Hide',
+        pwStrengthLabel: 'Password Strength',
+        pwEntropyLabel: 'Calculated Entropy',
+        pwCrackLabel: 'Est. Offline Crack Time',
+        pwStrengthTiers: ['Critical', 'Weak', 'Moderate', 'Strong', 'Excellent'],
+        pwChecks: [
+          '12+ characters length',
+          'Uppercase letters (A-Z)',
+          'Lowercase letters (a-z)',
+          'Numbers (0-9)',
+          'Special symbols (!@#$)',
+          'No common patterns/sequences'
+        ],
+        pwGenTitle: 'Cryptographic Generator (Web Crypto API)',
+        genModeRandom: 'Strong Password',
+        genModePassphrase: 'Memorable Passphrase',
+        genLenLabel: 'Password Length',
+        genOptNumbers: 'Include Numbers (0-9)',
+        genOptSymbols: 'Include Symbols (!@#$)',
+        genPassphraseDesc: 'Generates 4 cryptographically random words + a random 2-digit number + separator (easy to remember, high entropy).',
+        genBtn: 'Generate New',
+        copyBtn: 'Copy',
+        toolBBadge: 'TOOL B • TECHNICAL CONTROLS WITH SAFE ROLLBACK',
+        toolBTitle: 'Reversible Lab Hardening Script Generator (Auto-Lock & USB)',
+        toolBSafeBadge: '100% Reversible via Automatic JSON Backup',
+        optAutoLock: 'Enforce Screen Auto-Lock',
+        optTimeoutLabel: 'Idle Timeout Duration',
+        t1: '1 minute',
+        t2: '2 minutes (Recommended)',
+        t3: '3 minutes',
+        t5: '5 minutes',
+        optSleepLock: 'Lock Screen on Sleep / Resume',
+        optSleepDesc: 'Requires Windows password/PIN immediately when waking from sleep or screensaver.',
+        optUsbBlock: 'Block Unauthorized USB Storage (USBSTOR)',
+        optUsbDesc: 'Requires Admin — Optional for Lab PCs. Automatically restored to original value by Revert script.',
+        rollbackNote: 'How Safe Rollback Works: Running the Apply script first exports your exact current Windows power, screensaver, lock, and USB settings to Desktop\\CyberSafe_Backup.json (only if no backup exists yet, so originals are never overwritten). Running the Restore script reads that JSON file and reverts your PC back to its exact previous configuration.',
+        script1Title: '1. Apply + Auto-Backup Script',
+        script2Title: '2. Revert / Restore Original Settings Script',
+        copyScriptBtn: 'Copy Script',
+        downloadPs1Btn: 'Download .ps1',
+
+        // Tab 3: Risk Matrix
+        matrixTitle: 'Risk Assessment & 5×5 Matrix',
+        matrixSubtitle: 'Adjust Likelihood (L: 1–5) and Severity (S: 1–5) to recalculate Risk = L × S and dynamically rank the Top 3 Highest-Risk Habits.',
+        formulaLabel: 'Formula:',
+        rankPrefix: 'TOP #',
+        heatmapTitle: 'Interactive 5×5 Heatmap',
+        axisLikelihood: 'Likelihood (5→1) ↑',
+        axisSeverity: 'Severity (1→5) →',
+        inspectorPrompt: 'Click or hover any habit row or matrix cell to inspect its coordinate, risk level, and recommended control.',
+        inspectorCoord: 'COORDINATE',
+        inspectorEmpty: 'No habits currently sit at this coordinate.',
+        registerTitle: 'Interactive Risk Register',
+        registerSub: 'Hover or click any habit row to highlight its coordinate on the 5×5 matrix.',
+        resetDefaults: 'Reset Defaults',
+        thHabit: 'Habit & Course Reference',
+        thLikelihood: 'L (1–5)',
+        thSeverity: 'S (1–5)',
+        thRisk: 'Risk (L×S)',
+
+        // Tab 4: Controls & Safety Signs
+        controlsTitle: 'Hierarchy of Controls & Lab Safety Signs',
+        controlsSub: 'Five-tier occupational control hierarchy applied to cybersecurity, paired with ISO 7010-inspired laboratory safety signage.',
+        hocTitle: '5-Level Hierarchy of Controls',
+        hocOrder: 'Most Effective (1) → Least Effective (5)',
+        signsTitle: 'ISO 7010-Inspired Cybersecurity Lab Safety Signs',
+        signsSub: 'Workplace signage modelled on international occupational safety standards (Mandatory, Prohibition, Warning).',
+
+        // Tab 5: Q&A & Roster
+        rosterPageTitle: 'Problem 2 Q&A & White Wolf Team Roster',
+        rosterPageSub: 'Structured answers dynamically synced with your live Lab Observation Logger and 5×5 Risk Matrix, plus the official 13-member team roster.',
+        rosterTableTitle: 'White Wolf Team — Team Roster',
+        rosterTableSub: 'Official White Wolf Team roster — HITU • Second Year, Cybersecurity.',
+        membersBadgeSuffix: 'Members',
+        thName: 'Student Name',
+        thId: 'Student ID',
+        thRole: 'Role',
+
+        // Footer & Admin Modal
+        footerMain: 'CyberSafe Audit — White Wolf Team • Helwan International Technological University (HITU) • Health & Safety (2026/2027)',
+        footerEthics: '100% Anonymous & Ethical: No real phishing, no real passwords or personal data collected, no real organization names or links used.',
+        adminTitle: 'White Wolf Team — Logo Settings',
+        adminSub: 'Upload a custom team logo or restore the default White Wolf emblem.',
+        adminLogoSec: 'Team Logo (logo.jpg)',
+        logoUploadBtn: 'Upload Custom logo.jpg',
+        logoResetBtn: 'Reset Logo',
+
+        toasts: {
+          auditLogged: 'Anonymous self-audit logged! Live Lab Summary updated.',
+          auditCleared: 'Self-audit checklist cleared.',
+          copied: 'Copied to clipboard!',
+          downloaded: 'PowerShell script downloaded!',
+          risksReset: 'Risk Register reset to defaults.',
+          logoSaved: 'Custom team logo saved.',
+          logoReset: 'Team logo reset to default.'
+        },
+        habits: {
+          H1: { short: 'Password Reuse', name: 'Reusing the same password across accounts', note: 'Rated High in Lecture 3 Risk Register', rem: 'Substitution: Use a Password Manager; Elimination: Adopt passwordless Passkeys.' },
+          H2: { short: 'MFA Switched Off', name: 'Leaving MFA / 2FA switched off', note: 'Severe account-takeover exposure', rem: 'Engineering (Technical): Enforce mandatory MFA/2FA on all university portals.' },
+          H3: { short: 'Unknown USB Drives', name: 'Plugging in unknown USB drives', note: 'Lab-wide malware propagation risk', rem: 'Elimination: Ban removable USBs in labs; Technical: Block USBSTOR.' },
+          H4: { short: 'Public Link Sharing', name: 'Sharing files with "Anyone with the link"', note: 'Unintended data exposure', rem: 'Engineering (Technical): Private-by-default file sharing & permission checks.' },
+          H5: { short: 'Personal Cloud Uploads', name: 'Uploading confidential data to personal cloud', note: 'Loss of institutional data governance', rem: 'Substitution: Replace personal clouds with encrypted institutional storage.' },
+          H6: { short: 'Unlocked Computer', name: 'Leaving computer unlocked while away', note: 'Unauthorized physical access', rem: 'Engineering (Technical): 2-min reversible Auto-Lock + Manual Win + L.' }
+        },
+        hoc: [
+          { tier: 1, color: '#0f766e', title: '1. Elimination', sub: 'Most Effective — Physically remove the hazard', tags: 'H1, H3', desc: 'Ban removable USB drives in labs and adopt passwordless Passkeys to eliminate password reuse.' },
+          { tier: 2, color: '#0284c7', title: '2. Substitution', sub: 'Replace unsafe practices with secure alternatives', tags: 'H1, H5', desc: 'Replace reused passwords with Password Managers and personal clouds with institutional encrypted cloud.' },
+          { tier: 3, color: '#ca8a04', title: '3. Engineering / Technical Controls', sub: 'Automated controls that prevent unsafe habits', tags: 'H2, H3, H4, H6', desc: 'Mandatory MFA, 2-minute reversible Auto-Lock, USB blocking, and private-by-default sharing.' },
+          { tier: 4, color: '#ea580c', title: '4. Administrative Controls & Safety Signs', sub: 'Procedures, awareness, and visual reminders', tags: 'All Habits', desc: 'Practical workshops and ISO 7010-style lab safety signs reminding students of daily rules.' },
+          { tier: 5, color: '#dc2626', title: '5. Personal Responsibility', sub: 'Least Effective Alone — Daily individual safety culture', tags: 'Daily Culture', desc: 'Manual Win + L screen lock, verifying sharing permissions, and scanning files before opening.' }
+        ],
+        signs: [
+          { type: 'MANDATORY', border: '#1d4ed8', badgeBg: '#dbeafe', badgeFg: '#1e40af', title: 'LOCK SCREEN BEFORE LEAVING (Win + L)', desc: 'Always lock your workstation before stepping away, even briefly.' },
+          { type: 'PROHIBITION', border: '#dc2626', badgeBg: '#fee2e2', badgeFg: '#991b1b', title: 'NO UNKNOWN USB DRIVES', desc: 'Do not plug unverified removable USB drives into laboratory computers.' },
+          { type: 'WARNING', border: '#ca8a04', badgeBg: '#fef9c3', badgeFg: '#854d0e', title: 'PASSWORD REUSE RISK — USE MFA', desc: 'Reusing passwords compromises multiple accounts. Keep MFA active.' },
+          { type: 'MANDATORY', border: '#1d4ed8', badgeBg: '#dbeafe', badgeFg: '#1e40af', title: 'VERIFY LINK PERMISSIONS BEFORE SHARING', desc: 'Avoid "Anyone with the link" — restrict access to authorized users.' }
+        ],
+        qaQuestions: [
+          'Which unsafe habits are most common among students?',
+          'Why do people keep them when they know the rule?',
+          'Which three habits carry the highest risk rating?',
+          'What changes the behaviour?'
+        ],
+        qaPrefix: 'QUESTION'
+      },
+
+      ar: {
+        pageTitle: 'CyberSafe Audit — المشكلة 2: السلوك الرقمي غير الآمن',
+        navTitle: 'CyberSafe Audit',
+        navSubtitle: 'جامعة حلوان التكنولوجية الدولية • أمن سيبراني • السلامة والصحة المهنية (المشكلة 2)',
+        langBtn: 'English',
+        darkMode: 'الوضع الداكن',
+        lightMode: 'الوضع الفاتح',
+        tab1: 'التقييم الذاتي والملاحظة الحية',
+        tab2: 'أدوات الحماية العملية',
+        tab3: 'مصفوفة المخاطر 5×5',
+        tab4: 'هرم التحكم ولوحات السلامة',
+        tab5: 'الأسئلة وأعضاء الفريق',
+        badgeHazard: 'خطر أمن معلومات وتنظيمي',
+        badgeLectures: 'المحاضرات: 2، 3، 7، 9، 10',
+        badgePrivacy: 'مجهول الهوية 100% — لا تُجمع كلمات مرور أو بيانات شخصية',
+        overviewTitle: 'المشكلة 2: السلوك الرقمي غير الآمن',
+        overviewDesc: 'جامعة حلوان التكنولوجية الدولية (HITU) — الكلية التكنولوجية بالقاهرة • الفرقة الثانية أمن سيبراني • السلامة والصحة المهنية (م. محمد أحمد فكري، 2026/2027) • فريق White Wolf.',
+        auditTitle: 'أداة التقييم الذاتي المجهول للسلوك الرقمي',
+        auditSubtitle: 'اختر العادات غير الآمنة التي تمارسها حالياً، وحدد السبب الرئيسي، ثم سجّل تقييمك المجهول في سجل المعمل.',
+        clearAll: 'مسح',
+        rootCauseTitle: 'السبب الرئيسي (لماذا تستمر في هذه العادات رغم معرفتك بالخطر؟)',
+        logAuditBtn: 'تسجيل التقييم المجهول في سجل المعمل',
+        scorecardTitle: 'مؤشر الخطورة الشخصي الفوري',
+        gaugeLabel: 'درجة التعرض للخطر / 100',
+        remediationTitle: 'توصيات الإصلاح الفورية',
+        noHabitsSelected: 'لم يتم اختيار أي عادات غير آمنة. سلوكك الرقمي اليومي يتوافق مع معايير الأمان السيبراني.',
+        labSummaryTitle: 'ملخص الملاحظة المعملية الحي',
+        labSummarySub: 'يُحسب ديناميكياً ولحظياً من الجلسات المجهولة المسجلة في الأداة.',
+        sessionsLoggedSuffix: 'جلسة مجهولة مسجلة',
+        emptyLogPrompt: 'لا توجد جلسات مسجلة حالياً (N = 0). اختر العادات أعلاه واضغط "تسجيل التقييم المجهول في سجل المعمل" لتسجيل أول ملاحظة حية.',
+        liveHabitsChartTitle: 'تكرار العادات غير الآمنة المرصودة',
+        liveCausesChartTitle: 'الأسباب الجذرية المسجلة',
+        causes: {
+          convenience: 'الاستسهال والراحة',
+          time: 'ضغط الوقت',
+          knowledge: 'نقص الوعي'
+        },
+        tiers: {
+          low: { label: 'خطورة منخفضة', desc: 'ثقافة أمان رقمي قوية. حافظ على تفعيل MFA وكلمات المرور الفريدة وقفل الشاشة.' },
+          moderate: { label: 'خطورة متوسطة', desc: 'تعرض متوسط للمخاطر. الاستسهال يبدأ في التغلب على قواعد الأمان المعروفة.' },
+          high: { label: 'خطورة مرتفعة', desc: 'احتمالية عالية لاختراق الحسابات أو تسريب البيانات. طبّق الضوابط التقنية فوراً.' },
+          critical: { label: 'خطورة حرجة', desc: 'مستوى خطورة حرج يتطلب تدخلاً فورياً لتأمين كلمات المرور والمصادقة الثنائية والأجهزة.' }
+        },
+        riskLevels: { low: 'منخفض', medium: 'متوسط', medhigh: 'متوسط-مرتفع', high: 'مرتفع', critical: 'حرج' },
+
+        // Tab 2: Protection Tools
+        toolsPageTitle: 'أدوات الحماية العملية للأمن السيبراني',
+        toolsPageSub: 'حلول برمجية فعلية تعالج المشكلة الثانية مباشرة: محلل ومولّد كلمات المرور الأوفلاين، ومولّد سكربتات التأمين التقني القابلة للاسترجاع.',
+        toolABadge: 'الأداة أ • سلامة كلمات المرور',
+        toolATitle: 'محلل ومولّد كلمات المرور الأوفلاين',
+        toolAPrivacy: 'يعمل محلياً 100% داخل متصفحك — لا يتم حفظ أو إرسال أي شيء.',
+        pwTestLabel: 'اختبر كلمة مرور تجريبية / وهمية',
+        pwPlaceholder: 'اكتب كلمة مرور تجريبية لاختبار قوتها...',
+        showBtn: 'إظهار',
+        hideBtn: 'إخفاء',
+        pwStrengthLabel: 'قوة كلمة المرور',
+        pwEntropyLabel: 'الإنتروبيا المحسوبة',
+        pwCrackLabel: 'وقت الكسر التقديري أوفلاين',
+        pwStrengthTiers: ['حرجة', 'ضعيفة', 'متوسطة', 'قوية', 'ممتازة'],
+        pwChecks: [
+          'الطول 12 حرفاً فأكثر',
+          'أحرف كبيرة (A-Z)',
+          'أحرف صغيرة (a-z)',
+          'أرقام (0-9)',
+          'رموز خاصة (!@#$)',
+          'خالية من الأنماط والتسلسلات الشائعة'
+        ],
+        pwGenTitle: 'مولّد تشفيري آمن (Web Crypto API)',
+        genModeRandom: 'كلمة مرور قوية',
+        genModePassphrase: 'عبارة مرور سهلة التذكر',
+        genLenLabel: 'طول كلمة المرور',
+        genOptNumbers: 'تضمين أرقام (0-9)',
+        genOptSymbols: 'تضمين رموز (!@#$)',
+        genPassphraseDesc: 'يولّد 4 كلمات عشوائية تشفيرياً + رقم عشوائي من خانتين + فاصل (سهلة التذكر وذات إنتروبيا عالية).',
+        genBtn: 'توليد جديد',
+        copyBtn: 'نسخ',
+        toolBBadge: 'الأداة ب • ضوابط تقنية مع استرجاع آمن',
+        toolBTitle: 'مولّد سكربتات تأمين المعمل القابلة للاسترجاع (Auto-Lock و USB)',
+        toolBSafeBadge: 'قابل للاسترجاع 100% عبر نسخة احتياطية JSON تلقائية',
+        optAutoLock: 'فرض قفل الشاشة التلقائي (Auto-Lock)',
+        optTimeoutLabel: 'مدة الخمول قبل القفل',
+        t1: 'دقيقة واحدة',
+        t2: 'دقيقتان (موصى به)',
+        t3: '3 دقائق',
+        t5: '5 دقائق',
+        optSleepLock: 'قفل الشاشة عند السكون / الاستئناف',
+        optSleepDesc: 'يطلب كلمة مرور/PIN ويندوز فوراً عند الاستيقاظ من السكون أو شاشة التوقف.',
+        optUsbBlock: 'حجب وسائط تخزين USB غير المصرح بها (USBSTOR)',
+        optUsbDesc: 'يتطلب صلاحية مسؤول (Admin) — اختياري لأجهزة المعمل. يتم استرجاعه تلقائياً بسكربت الاستعادة.',
+        rollbackNote: 'كيف يعمل الاسترجاع الآمن: يقوم سكربت التطبيق أولاً بحفظ إعداداتك الحالية بالضبط (الطاقة، شاشة التوقف، القفل، وحالة USB) في ملف Desktop\\CyberSafe_Backup.json (ولا يستبدله إذا كان موجوداً لحماية إعداداتك الأصلية). وعند تشغيل سكربت الاسترجاع يقرأ الملف ويعيد جهازك لحالته السابقة بالضبط.',
+        script1Title: '1. سكربت التطبيق + النسخ الاحتياطي التلقائي',
+        script2Title: '2. سكربت الاسترجاع لإعداداتك الأصلية',
+        copyScriptBtn: 'نسخ السكربت',
+        downloadPs1Btn: 'تحميل .ps1',
+
+        // Tab 3: Risk Matrix
+        matrixTitle: 'تقييم المخاطر ومصفوفة 5×5',
+        matrixSubtitle: 'عدّل الاحتمالية (L: 1–5) والشدة (S: 1–5) لإعادة حساب المخاطرة = L × S وترتيب أعلى 3 عادات خطورة ديناميكياً.',
+        formulaLabel: 'المعادلة:',
+        rankPrefix: 'الأعلى #',
+        heatmapTitle: 'مصفوفة المخاطر التفاعلية 5×5',
+        axisLikelihood: 'الاحتمالية (5←1) ↑',
+        axisSeverity: 'الشدة (1←5) →',
+        inspectorPrompt: 'مرّر المؤشر أو اضغط على أي عادة في الجدول أو خلية في المصفوفة لعرض إحداثياتها وإجراء التحكم المناسب.',
+        inspectorCoord: 'الإحداثي',
+        inspectorEmpty: 'لا توجد عادات حالياً عند هذا الإحداثي.',
+        registerTitle: 'سجل المخاطر التفاعلي (Risk Register)',
+        registerSub: 'مرّر المؤشر أو اضغط على أي صف لإبراز موقعه على مصفوفة 5×5.',
+        resetDefaults: 'استعادة الافتراضي',
+        thHabit: 'العادة غير الآمنة وعلاقتها بالمنهج',
+        thLikelihood: 'L (1–5)',
+        thSeverity: 'S (1–5)',
+        thRisk: 'المخاطرة (L×S)',
+
+        // Tab 4: Controls & Safety Signs
+        controlsTitle: 'هرم إجراءات التحكم ولوحات السلامة المهنية',
+        controlsSub: 'تطبيق مستويات هرم التحكم الخمسة على الأمن السيبراني، مدعومة بلوحات سلامة معملية مستوحاة من معيار ISO 7010.',
+        hocTitle: 'هرم التحكم ذو الـ 5 مستويات (Hierarchy of Controls)',
+        hocOrder: 'الأكثر فعالية (1) ← الأقل فعالية (5)',
+        signsTitle: 'لوحات السلامة السيبرانية للمعامل (معيار ISO 7010)',
+        signsSub: 'لوحات إرشادية مصممة وفق معايير السلامة المهنية الدولية (إلزام، حظر، تحذير).',
+
+        // Tab 5: Q&A & Roster
+        rosterPageTitle: 'إجابات أسئلة المشكلة 2 وقائمة فريق White Wolf',
+        rosterPageSub: 'إجابات منظمة مرتبطة لحظياً بسجل الملاحظة المعملية الحي ومصفوفة المخاطر 5×5، مع القائمة الرسمية لأعضاء الفريق الـ 13.',
+        rosterTableTitle: 'قائمة أعضاء فريق White Wolf',
+        rosterTableSub: 'القائمة الرسمية لأعضاء فريق White Wolf — جامعة حلوان التكنولوجية الدولية • الفرقة الثانية، الأمن السيبراني.',
+        membersBadgeSuffix: 'عضواً',
+        thName: 'اسم الطالب',
+        thId: 'الرقم الكودي',
+        thRole: 'الدور',
+
+        // Footer & Admin Modal
+        footerMain: 'CyberSafe Audit — فريق White Wolf • جامعة حلوان التكنولوجية الدولية (HITU) • السلامة والصحة المهنية (2026/2027)',
+        footerEthics: 'مجهول الهوية وأخلاقي 100%: لا يوجد تصيد حقيقي، لم تُجمع كلمات مرور أو بيانات شخصية، ولا توجد أسماء مؤسسات أو روابط حقيقية.',
+        adminTitle: 'فريق White Wolf — إعدادات اللوجو',
+        adminSub: 'ارفع لوجو مخصص للفريق أو استعد شعار White Wolf الافتراضي.',
+        adminLogoSec: 'لوجو الفريق (logo.jpg)',
+        logoUploadBtn: 'رفع logo.jpg مخصص',
+        logoResetBtn: 'استعادة الافتراضي',
+
+        toasts: {
+          auditLogged: 'تم تسجيل التقييم المجهول! تم تحديث ملخص الملاحظة المعملية.',
+          auditCleared: 'تم مسح اختيارات التقييم الذاتي.',
+          copied: 'تم النسخ إلى الحافظة!',
+          downloaded: 'تم تحميل ملف PowerShell بنجاح!',
+          risksReset: 'تمت إعادة ضبط سجل المخاطر للقيم الافتراضية.',
+          logoSaved: 'تم حفظ لوجو الفريق المخصص.',
+          logoReset: 'تمت استعادة اللوجو الافتراضي.'
+        },
+        habits: {
+          H1: { short: 'تكرار كلمة المرور', name: 'تكرار نفس كلمة المرور في عدة حسابات', note: 'مصنفة High في سجل مخاطر المحاضرة 3', rem: 'الاستبدال: مدير كلمات مرور؛ الإزالة: الانتقال لمفاتيح المرور Passkeys.' },
+          H2: { short: 'تعطيل المصادقة الثنائية', name: 'ترك المصادقة الثنائية (MFA / 2FA) مغلقة', note: 'تعرض مرتفع لاختراق الحسابات', rem: 'ضابط هندسي (تقني): فرض المصادقة الثنائية MFA إلزامياً على كل البوابات.' },
+          H3: { short: 'فلاشات USB مجهولة', name: 'توصيل فلاشات USB مجهولة المصدر', note: 'خطر انتشار البرمجيات الخبيثة بالمعمل', rem: 'الإزالة: حظر فلاشات USB في المعامل؛ تقني: حجب USBSTOR.' },
+          H4: { short: 'مشاركة الروابط العامة', name: 'مشاركة الملفات بصلاحية "أي شخص لديه الرابط"', note: 'تسريب غير مقصود للبيانات', rem: 'ضابط هندسي (تقني): جعل المشاركة خاصة افتراضياً ومراجعة الصلاحيات.' },
+          H5: { short: 'الرفع على سحابة شخصية', name: 'رفع بيانات سرية على سحابة شخصية', note: 'فقدان الحوكمة المؤسسية على البيانات', rem: 'الاستبدال: استبدال السحابة الشخصية بالتخزين المؤسسي المشفّر.' },
+          H6: { short: 'ترك الجهاز مفتوحاً', name: 'ترك الكمبيوتر مفتوحاً عند المغادرة', note: 'وصول فيزيائي غير مصرح به', rem: 'ضابط هندسي (تقني): قفل تلقائي قابل للاسترجاع بعد دقيقتين + Win + L.' }
+        },
+        hoc: [
+          { tier: 1, color: '#0f766e', title: '1. الإزالة (Elimination)', sub: 'الأكثر فعالية — إزالة الخطر جذرياً', tags: 'H1, H3', desc: 'حظر فلاشات USB المحمولة في المعامل وتبني مفاتيح المرور (Passkeys) للقضاء على تكرار كلمات المرور.' },
+          { tier: 2, color: '#0284c7', title: '2. الاستبدال (Substitution)', sub: 'استبدال الممارسات الخطرة ببدائل آمنة', tags: 'H1, H5', desc: 'استبدال كلمات المرور المكررة بمدير كلمات مرور، والسحابة الشخصية بسحابة مؤسسية مشفّرة.' },
+          { tier: 3, color: '#ca8a04', title: '3. الضوابط الهندسية / التقنية (Engineering)', sub: 'ضوابط تلقائية تمنع السلوك غير الآمن', tags: 'H2, H3, H4, H6', desc: 'فرض MFA إلزامياً، قفل تلقائي قابل للاسترجاع بعد دقيقتين، حجب USB، وجعل المشاركة خاصة افتراضياً.' },
+          { tier: 4, color: '#ea580c', title: '4. الضوابط الإدارية ولوحات السلامة', sub: 'الإجراءات والتوعية والتذكير البصري', tags: 'كل العادات', desc: 'ورش عمل تطبيقية قصيرة ولوحات سلامة معملية وفق ISO 7010 للتذكير بالقواعد اليومية.' },
+          { tier: 5, color: '#dc2626', title: '5. المسؤولية الفردية (Personal Responsibility)', sub: 'خط الدفاع الأخير — ثقافة السلامة اليومية', tags: 'ثقافة يومية', desc: 'قفل الشاشة يدوياً بـ Win + L، ومراجعة صلاحيات الروابط قبل المشاركة، وفحص الملفات.' }
+        ],
+        signs: [
+          { type: 'إجراء إلزامي', border: '#1d4ed8', badgeBg: '#dbeafe', badgeFg: '#1e40af', title: 'اقفل الشاشة قبل المغادرة (Win + L)', desc: 'احرص دائماً على قفل جهازك قبل مغادرة المكتب ولو لثوانٍ.' },
+          { type: 'حظر / ممنوع', border: '#dc2626', badgeBg: '#fee2e2', badgeFg: '#991b1b', title: 'ممنوع فلاشات USB مجهولة', desc: 'يُمنع توصيل أي فلاشة USB غير موثوقة بأجهزة المعمل.' },
+          { type: 'تحذير', border: '#ca8a04', badgeBg: '#fef9c3', badgeFg: '#854d0e', title: 'خطر تكرار كلمة المرور — فعّل MFA', desc: 'تكرار كلمة المرور يعرّض عدة حسابات للاختراق. حافظ على تفعيل MFA.' },
+          { type: 'إجراء إلزامي', border: '#1d4ed8', badgeBg: '#dbeafe', badgeFg: '#1e40af', title: 'راجع صلاحيات الرابط قبل المشاركة', desc: 'تجنّب "أي شخص لديه الرابط" — قصر الوصول على المصرح لهم فقط.' }
+        ],
+        qaQuestions: [
+          'ما هي أكثر العادات الرقمية غير الآمنة انتشاراً بين الطلاب؟',
+          'لماذا يستمر الناس في ممارستها رغم معرفتهم بالقاعدة؟',
+          'ما هي أعلى ثلاث عادات تحمل درجة خطورة (Risk Rating)؟',
+          'ما الذي يغيّر السلوك فعلياً؟'
+        ],
+        qaPrefix: 'السؤال'
+      }
+    };
+
+    /* ========================================================================
+       BASELINE ANONYMOUS TEAM SESSIONS (10 REALISTIC RECORDS, ZERO PII)
+       ======================================================================== */
+    const BASELINE_LOGS = [
+      { habits: ['H1', 'H2', 'H4'], cause: 'convenience', ts: 1765400001 },
+      { habits: ['H1', 'H2', 'H6'], cause: 'convenience', ts: 1765400002 },
+      { habits: ['H1', 'H4', 'H5'], cause: 'time', ts: 1765400003 },
+      { habits: ['H1', 'H2', 'H3'], cause: 'convenience', ts: 1765400004 },
+      { habits: ['H2', 'H6'], cause: 'time', ts: 1765400005 },
+      { habits: ['H1', 'H2', 'H4', 'H6'], cause: 'convenience', ts: 1765400006 },
+      { habits: ['H1', 'H3', 'H5'], cause: 'knowledge', ts: 1765400007 },
+      { habits: ['H1', 'H2'], cause: 'convenience', ts: 1765400008 },
+      { habits: ['H2', 'H4', 'H6'], cause: 'time', ts: 1765400009 },
+      { habits: ['H1', 'H4'], cause: 'convenience', ts: 1765400010 }
+    ];
+
+    const DEFAULT_RISKS = [
+      { id: 'H1', likelihood: 5, severity: 5 },
+      { id: 'H2', likelihood: 4, severity: 5 },
+      { id: 'H3', likelihood: 4, severity: 4 },
+      { id: 'H4', likelihood: 4, severity: 3 },
+      { id: 'H5', likelihood: 3, severity: 4 },
+      { id: 'H6', likelihood: 4, severity: 2 }
+    ];
+
+    const LOCKED_ROSTER = Object.freeze([
+      { nameAr: 'زياد مرسى احمد محمد', nameEn: 'Ziad Morsy Ahmed Mohamed', id: '2540196', roleAr: 'قائد الفريق', roleEn: 'Team Leader', isLeader: true },
+      { nameAr: 'زياد احمد محمود السيد خليل', nameEn: 'Ziad Ahmed Mahmoud El-Sayed Khalil', id: '2540184', roleAr: 'عضو', roleEn: 'Member', isLeader: false },
+      { nameAr: 'زياد طارق خيرى محمد احمد', nameEn: 'Ziad Tarek Khairy Mohamed Ahmed', id: '2540189', roleAr: 'عضو', roleEn: 'Member', isLeader: false },
+      { nameAr: 'خالد عبدالجليل حسن نور', nameEn: 'Khaled Abdelgalil Hassan Nour', id: '2540154', roleAr: 'عضو', roleEn: 'Member', isLeader: false },
+      { nameAr: 'خالد محمد احمد محمد حسن', nameEn: 'Khaled Mohamed Ahmed Mohamed Hassan', id: '2540157', roleAr: 'عضو', roleEn: 'Member', isLeader: false },
+      { nameAr: 'سيف أحمد محمد فتحى', nameEn: 'Seif Ahmed Mohamed Fathy', id: '2540223', roleAr: 'عضو', roleEn: 'Member', isLeader: false },
+      { nameAr: 'ممدوح خالد فهمى احمد', nameEn: 'Mamdouh Khaled Fahmy Ahmed', id: '2540500', roleAr: 'عضو', roleEn: 'Member', isLeader: false },
+      { nameAr: 'نورالدين حمدى هاشم محمد', nameEn: 'Noureddine Hamdy Hashem Mohamed', id: '2540636', roleAr: 'عضو', roleEn: 'Member', isLeader: false },
+      { nameAr: 'نادر صبري رجب محمد', nameEn: 'Nader Sabry Ragab Mohamed', id: '2540624', roleAr: 'عضو', roleEn: 'Member', isLeader: false },
+      { nameAr: 'نورهان رضا عبدالرحيم فرحان', nameEn: 'Nourhan Reda Abdelrahim Farhan', id: '2540639', roleAr: 'عضو', roleEn: 'Member', isLeader: false },
+      { nameAr: 'مريم عبدالعال ابوالعيون غانم', nameEn: 'Mariam Abdelaal Aboeloyoun Ghanem', id: '2540469', roleAr: 'عضو', roleEn: 'Member', isLeader: false },
+      { nameAr: 'هاجر حسن ابراهيم حسن', nameEn: 'Hagar Hassan Ibrahim Hassan', id: '2540644', roleAr: 'عضو', roleEn: 'Member', isLeader: false },
+      { nameAr: 'عمرو على عبدالمحسن على محمد', nameEn: 'Amr Ali Abdelmohsen Ali Mohamed', id: '2540329', roleAr: 'عضو', roleEn: 'Member', isLeader: false }
+    ]);
+
+    let state = {
+      lang: loadRaw(STORAGE_KEYS.lang, 'en'),
+      theme: loadRaw(STORAGE_KEYS.theme, 'light'),
+      logs: loadLogs(),
+      risks: loadJSON(STORAGE_KEYS.risks, DEFAULT_RISKS),
+      checkedAudit: new Set(['H1', 'H2']),
+      selectedCause: 'convenience',
+      genMode: 'random',
+      selectedCoord: null,
+      hoveredHabitId: null,
+      lastFocus: null
+    };
+
+    function loadRaw(key, fallback) {
+      try { return localStorage.getItem(key) || fallback; } catch (_) { return fallback; }
+    }
+    function loadJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (raw) return JSON.parse(raw);
+      } catch (_) {}
+      return JSON.parse(JSON.stringify(fallback));
+    }
+    function loadLogs() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.logs);
+        if (raw !== null) return JSON.parse(raw);
+      } catch (_) {}
+      const initial = JSON.parse(JSON.stringify(BASELINE_LOGS));
+      saveJSON(STORAGE_KEYS.logs, initial);
+      return initial;
+    }
+    function saveJSON(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch (_) {}
+    }
+
+    function t() { return I18N[state.lang]; }
+
+    function showToast(msg) {
+      const reg = document.getElementById('toast-region');
+      document.getElementById('toast-message').textContent = msg;
+      reg.classList.remove('opacity-0');
+      reg.classList.add('opacity-100');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        reg.classList.remove('opacity-100');
+        reg.classList.add('opacity-0');
+      }, 2400);
+    }
+
+    function copyTextSafe(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (_) {}
+      document.body.removeChild(ta);
+      showToast(t().toasts.copied);
+    }
+
+    /* ========================================================================
+       LOGO & TEAM LOGO SETTINGS MODAL
+       ======================================================================== */
+    const adminDialog = document.getElementById('admin-dialog');
+
+    function initTeamLogo() {
+      const img = document.getElementById('teamLogoImg');
+      const fallback = document.getElementById('teamLogoFallback');
+      img.onload = () => {
+        img.classList.remove('hidden');
+        fallback.classList.add('hidden');
+      };
+      img.onerror = () => {
+        img.classList.add('hidden');
+        fallback.classList.remove('hidden');
+      };
+      const savedLogo = loadRaw(STORAGE_KEYS.logo, '');
+      img.src = savedLogo || 'logo.jpg';
+    }
+
+    function openAdminModal() {
+      state.lastFocus = document.activeElement;
+      adminDialog.showModal();
+    }
+
+    function closeAdminModal() {
+      adminDialog.close();
+      if (state.lastFocus && typeof state.lastFocus.focus === 'function') state.lastFocus.focus();
+    }
+
+    adminDialog.addEventListener('click', (e) => {
+      if (e.target === adminDialog) closeAdminModal();
+    });
+
+    function handleLogoUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const dataUrl = e.target.result;
+        try { localStorage.setItem(STORAGE_KEYS.logo, dataUrl); } catch (_) {}
+        const img = document.getElementById('teamLogoImg');
+        img.src = dataUrl;
+        closeAdminModal();
+        showToast(t().toasts.logoSaved);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearCustomLogo() {
+      try { localStorage.removeItem(STORAGE_KEYS.logo); } catch (_) {}
+      const img = document.getElementById('teamLogoImg');
+      const fallback = document.getElementById('teamLogoFallback');
+      img.classList.add('hidden');
+      fallback.classList.remove('hidden');
+      img.src = 'logo.jpg';
+      document.getElementById('logo-file-input').value = '';
+      closeAdminModal();
+      showToast(t().toasts.logoReset);
+    }
+
+    /* ========================================================================
+       THEME & LANGUAGE TOGGLES
+       ======================================================================== */
+    function applyTheme(theme) {
+      state.theme = theme === 'dark' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', state.theme);
+      try { localStorage.setItem(STORAGE_KEYS.theme, state.theme); } catch (_) {}
+      const isDark = state.theme === 'dark';
+      document.getElementById('theme-icon-sun').classList.toggle('hidden', !isDark);
+      document.getElementById('theme-icon-moon').classList.toggle('hidden', isDark);
+      document.getElementById('theme-label').textContent = isDark ? t().lightMode : t().darkMode;
+    }
+
+    function toggleTheme() {
+      applyTheme(state.theme === 'dark' ? 'light' : 'dark');
+    }
+
+    function applyLanguage(lang) {
+      state.lang = lang === 'ar' ? 'ar' : 'en';
+      const isAr = state.lang === 'ar';
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+      try { localStorage.setItem(STORAGE_KEYS.lang, state.lang); } catch (_) {}
+
+      const dict = t();
+      document.title = dict.pageTitle;
+      document.getElementById('nav-title').textContent = dict.navTitle;
+      document.getElementById('nav-subtitle').textContent = dict.navSubtitle;
+      document.getElementById('lang-label').textContent = dict.langBtn;
+      document.getElementById('theme-label').textContent = state.theme === 'dark' ? dict.lightMode : dict.darkMode;
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key] !== undefined) el.textContent = dict[key];
+      });
+
+      const pwInput = document.getElementById('pw-input');
+      if (pwInput) {
+        pwInput.placeholder = dict.pwPlaceholder;
+        document.getElementById('pw-eye-btn').textContent = pwInput.type === 'text' ? dict.hideBtn : dict.showBtn;
+      }
+
+      renderSelfAudit();
+      renderLiveLabSummary();
+      analyzePassword();
+      setGenMode(state.genMode, false);
+      renderHardeningScripts();
+      renderRiskSection();
+      renderControlsSection();
+      renderQASection();
+      renderRosterSection();
+    }
+
+    function toggleLanguage() {
+      applyLanguage(state.lang === 'en' ? 'ar' : 'en');
+    }
+
+    /* ========================================================================
+       ACCESSIBLE TABS NAVIGATION
+       ======================================================================== */
+    const tabBtns = Array.from(document.querySelectorAll('[role="tab"]'));
+    const tabPanels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+
+    function activateTab(targetBtn) {
+      tabBtns.forEach(btn => {
+        const active = btn === targetBtn;
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        btn.tabIndex = active ? 0 : -1;
+        btn.style.backgroundColor = active ? 'var(--accent-primary)' : 'transparent';
+        btn.style.color = active ? '#ffffff' : 'var(--text-muted)';
+      });
+      const ctrlId = targetBtn.getAttribute('aria-controls');
+      tabPanels.forEach(panel => {
+        panel.hidden = panel.id !== ctrlId;
+      });
+    }
+
+    tabBtns.forEach((btn, idx) => {
+      btn.addEventListener('click', () => activateTab(btn));
+      btn.addEventListener('keydown', (e) => {
+        const isRtl = document.documentElement.dir === 'rtl';
+        let next = null;
+        if (e.key === 'ArrowRight') next = tabBtns[(idx + (isRtl ? -1 : 1) + tabBtns.length) % tabBtns.length];
+        else if (e.key === 'ArrowLeft') next = tabBtns[(idx + (isRtl ? 1 : -1) + tabBtns.length) % tabBtns.length];
+        else if (e.key === 'Home') next = tabBtns[0];
+        else if (e.key === 'End') next = tabBtns[tabBtns.length - 1];
+        if (next) {
+          e.preventDefault();
+          activateTab(next);
+          next.focus();
+        }
+      });
+    });
+
+    /* ========================================================================
+       RISK TIER HELPER & TAB 1: SELF-AUDIT & LIVE LAB LOG
+       ======================================================================== */
+    function getRiskMeta(score) {
+      const lv = t().riskLevels;
+      if (score >= 20) return { level: lv.critical, cls: 'risk-critical' };
+      if (score >= 15) return { level: lv.high, cls: 'risk-high' };
+      if (score >= 10) return { level: lv.medhigh, cls: 'risk-medhigh' };
+      if (score >= 5) return { level: lv.medium, cls: 'risk-medium' };
+      return { level: lv.low, cls: 'risk-low' };
+    }
+
+    function renderSelfAudit() {
+      const dict = t();
+      const listEl = document.getElementById('self-audit-list');
+      listEl.innerHTML = state.risks.map(r => {
+        const h = dict.habits[r.id];
+        const checked = state.checkedAudit.has(r.id);
+        const score = r.likelihood * r.severity;
+        const meta = getRiskMeta(score);
+        return `
+          <label class="flex items-start gap-3 p-3.5 rounded-xl border cursor-pointer transition-colors ${checked ? 'border-[var(--accent-primary)]' : 'border-token surface-elevated'}"
+            style="${checked ? 'background-color: var(--accent-primary-soft);' : ''}">
+            <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleAuditHabit('${r.id}')"
+              class="mt-1 w-4 h-4 rounded accent-[var(--accent-primary)] shrink-0" />
+            <div class="flex-1 min-w-0">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="font-semibold text-sm"><span class="font-mono text-xs text-muted me-1.5">${r.id}</span>${h.name}</span>
+                <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold border font-mono ${meta.cls}">${score} · ${meta.level}</span>
+              </div>
+              <div class="text-xs text-muted mt-0.5">${h.note}</div>
+            </div>
+          </label>
+        `;
+      }).join('');
+
+      const causeKeys = ['convenience', 'time', 'knowledge'];
+      document.getElementById('root-cause-pills').innerHTML = causeKeys.map(key => {
+        const active = state.selectedCause === key;
+        return `
+          <button type="button" role="radio" aria-checked="${active ? 'true' : 'false'}" onclick="setRootCause('${key}')"
+            class="touch-target px-3.5 py-2.5 rounded-xl text-xs font-bold border text-center"
+            style="${active ? 'background-color: var(--accent-primary); color: #ffffff; border-color: var(--accent-primary);' : 'background-color: var(--bg-elevated); color: var(--text-primary); border-color: var(--border-subtle);'}">
+            ${dict.causes[key]}
+          </button>
+        `;
+      }).join('');
+
+      updateAuditGauge();
+    }
+
+    function toggleAuditHabit(id) {
+      if (state.checkedAudit.has(id)) state.checkedAudit.delete(id);
+      else state.checkedAudit.add(id);
+      renderSelfAudit();
+    }
+
+    function setRootCause(cause) {
+      state.selectedCause = cause;
+      renderSelfAudit();
+    }
+
+    function clearSelfAudit() {
+      state.checkedAudit.clear();
+      renderSelfAudit();
+      showToast(t().toasts.auditCleared);
+    }
+
+    function logAnonymousAudit() {
+      state.logs.push({
+        habits: Array.from(state.checkedAudit),
+        cause: state.selectedCause,
+        ts: Math.floor(Date.now() / 1000)
+      });
+      saveJSON(STORAGE_KEYS.logs, state.logs);
+      renderLiveLabSummary();
+      renderQASection();
+      showToast(t().toasts.auditLogged);
+    }
+
+    function updateAuditGauge() {
+      const dict = t();
+      const maxTotal = state.risks.reduce((sum, r) => sum + (r.likelihood * r.severity), 0) || 1;
+      const checkedRisks = state.risks.filter(r => state.checkedAudit.has(r.id));
+      const currentTotal = checkedRisks.reduce((sum, r) => sum + (r.likelihood * r.severity), 0);
+      const pct = Math.min(100, Math.round((currentTotal / maxTotal) * 100));
+
+      const arc = document.getElementById('gauge-progress-arc');
+      const dashLen = 251.33;
+      arc.style.strokeDashoffset = (dashLen * (1 - pct / 100)).toFixed(2);
+
+      let tierKey = 'low', strokeVar = 'var(--risk-low-solid)', badgeCls = 'risk-low';
+      if (pct >= 70) { tierKey = 'critical'; strokeVar = 'var(--risk-critical-solid)'; badgeCls = 'risk-critical'; }
+      else if (pct >= 45) { tierKey = 'high'; strokeVar = 'var(--risk-high-solid)'; badgeCls = 'risk-high'; }
+      else if (pct >= 20) { tierKey = 'moderate'; strokeVar = 'var(--risk-medium-solid)'; badgeCls = 'risk-medium'; }
+
+      arc.style.stroke = strokeVar;
+      document.getElementById('gauge-score-text').textContent = pct;
+      document.getElementById('gauge-label-text').textContent = dict.gaugeLabel;
+
+      const badge = document.getElementById('audit-tier-badge');
+      badge.className = `inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold border ${badgeCls}`;
+      badge.textContent = dict.tiers[tierKey].label;
+      document.getElementById('audit-tier-desc').textContent = dict.tiers[tierKey].desc;
+
+      const remEl = document.getElementById('audit-remediation-list');
+      if (!checkedRisks.length) {
+        remEl.innerHTML = `<div class="p-3 rounded-xl border risk-low text-xs font-medium">${dict.noHabitsSelected}</div>`;
+      } else {
+        const sortedChecked = [...checkedRisks].sort((a, b) => (b.likelihood * b.severity) - (a.likelihood * a.severity));
+        remEl.innerHTML = sortedChecked.map(r => `
+          <div class="p-3 rounded-xl surface-elevated text-xs space-y-0.5">
+            <div class="font-bold">${r.id} · ${dict.habits[r.id].short}</div>
+            <div class="text-muted">${dict.habits[r.id].rem}</div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function computeLabStats() {
+      const n = state.logs.length;
+      const habitCounts = { H1: 0, H2: 0, H3: 0, H4: 0, H5: 0, H6: 0 };
+      const causeCounts = { convenience: 0, time: 0, knowledge: 0 };
+
+      state.logs.forEach(log => {
+        if (Array.isArray(log.habits)) {
+          log.habits.forEach(hId => {
+            if (habitCounts[hId] !== undefined) habitCounts[hId]++;
+          });
+        }
+        if (causeCounts[log.cause] !== undefined) causeCounts[log.cause]++;
+      });
+
+      const sortedHabits = Object.entries(habitCounts)
+        .map(([id, count]) => ({ id, count, pct: n ? Math.round((count / n) * 100) : 0 }))
+        .sort((a, b) => b.count - a.count);
+
+      const sortedCauses = Object.entries(causeCounts)
+        .map(([key, count]) => ({ key, count, pct: n ? Math.round((count / n) * 100) : 0 }))
+        .sort((a, b) => b.count - a.count);
+
+      return { n, sortedHabits, sortedCauses };
+    }
+
+    function renderLiveLabSummary() {
+      const dict = t();
+      const { n, sortedHabits, sortedCauses } = computeLabStats();
+
+      document.getElementById('live-sessions-badge').textContent = `${n} ${dict.sessionsLoggedSuffix}`;
+
+      const paraEl = document.getElementById('dynamic-lab-paragraph');
+      const barsWrapper = document.getElementById('dynamic-lab-bars');
+
+      if (n === 0) {
+        paraEl.innerHTML = `<span class="text-muted">${dict.emptyLogPrompt}</span>`;
+        barsWrapper.classList.add('hidden');
+        return;
+      }
+
+      barsWrapper.classList.remove('hidden');
+      const h1 = sortedHabits[0], h2 = sortedHabits[1], c1 = sortedCauses[0];
+
+      if (state.lang === 'ar') {
+        paraEl.innerHTML = `بناءً على <strong class="font-mono">${n}</strong> جلسة تقييم ذاتي مجهولة مسجلة في المعمل، فإن أكثر عادتين غير آمنتين انتشاراً هما: <strong>${dict.habits[h1.id].short}</strong> (<span class="font-mono font-bold" style="color: var(--accent-primary);">${h1.pct}%</span>) و<strong>${dict.habits[h2.id].short}</strong> (<span class="font-mono font-bold" style="color: var(--accent-primary);">${h2.pct}%</span>). كما أن السبب الرئيسي الأول للاستمرار في هذه العادات هو <strong>${dict.causes[c1.key]}</strong> بنسبة <span class="font-mono font-bold" style="color: var(--accent-primary);">${c1.pct}%</span>.`;
+      } else {
+        paraEl.innerHTML = `Based on <strong class="font-mono">${n}</strong> live anonymous lab sessions logged, the top two most frequent unsafe habits are <strong>${dict.habits[h1.id].short}</strong> (<span class="font-mono font-bold" style="color: var(--accent-primary);">${h1.pct}%</span>) and <strong>${dict.habits[h2.id].short}</strong> (<span class="font-mono font-bold" style="color: var(--accent-primary);">${h2.pct}%</span>). The #1 reported root cause driving these behaviours is <strong>${dict.causes[c1.key]}</strong> at <span class="font-mono font-bold" style="color: var(--accent-primary);">${c1.pct}%</span>.`;
+      }
+
+      document.getElementById('live-habits-bars').innerHTML = sortedHabits.map((item, idx) => `
+        <div class="space-y-1">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-semibold"><span class="font-mono text-muted me-1.5">${item.id}</span>${dict.habits[item.id].short}</span>
+            <span class="font-mono font-bold">${item.count}/${n} (${item.pct}%)</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full overflow-hidden surface-elevated">
+            <div class="h-full rounded-full bar-fill" style="width: ${item.pct}%; background-color: ${idx < 2 ? 'var(--risk-high-solid)' : 'var(--accent-primary)'};"></div>
+          </div>
+        </div>
+      `).join('');
+
+      const causeColors = { convenience: '#0284c7', time: '#f97316', knowledge: '#16a34a' };
+      document.getElementById('live-causes-bars').innerHTML = sortedCauses.map(item => `
+        <div class="space-y-1">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-semibold">${dict.causes[item.key]}</span>
+            <span class="font-mono font-bold">${item.count}/${n} (${item.pct}%)</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full overflow-hidden surface-elevated">
+            <div class="h-full rounded-full bar-fill" style="width: ${item.pct}%; background-color: ${causeColors[item.key]};"></div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    /* ========================================================================
+       TAB 2 — TOOL A: OFFLINE PASSWORD HYGIENE ANALYZER & GENERATOR
+       ======================================================================== */
+    function togglePasswordVisibility() {
+      const inp = document.getElementById('pw-input');
+      const btn = document.getElementById('pw-eye-btn');
+      if (inp.type === 'password') {
+        inp.type = 'text';
+        btn.textContent = t().hideBtn;
+      } else {
+        inp.type = 'password';
+        btn.textContent = t().showBtn;
+      }
+    }
+
+    function analyzePassword() {
+      const dict = t();
+      const pw = document.getElementById('pw-input').value || '';
+      const hasLen = pw.length >= 12;
+      const hasUpper = /[A-Z]/.test(pw);
+      const hasLower = /[a-z]/.test(pw);
+      const hasNum = /[0-9]/.test(pw);
+      const hasSym = /[^A-Za-z0-9]/.test(pw);
+      const noCommon = pw.length > 0 && !/(1234|password|qwerty|admin|0000|1111|abcd)/i.test(pw);
+
+      let pool = 0;
+      if (hasLower) pool += 26;
+      if (hasUpper) pool += 26;
+      if (hasNum) pool += 10;
+      if (hasSym) pool += 32;
+
+      const entropy = pw.length && pool ? Math.round(pw.length * Math.log2(pool)) : 0;
+      const adjustedEntropy = noCommon ? entropy : Math.min(entropy, 24);
+      const pct = Math.min(100, Math.round((adjustedEntropy / 90) * 100));
+
+      let tierIdx = 0, barColor = 'var(--risk-critical-solid)', badgeCls = 'risk-critical';
+      if (adjustedEntropy >= 80) { tierIdx = 4; barColor = 'var(--risk-low-solid)'; badgeCls = 'risk-low'; }
+      else if (adjustedEntropy >= 60) { tierIdx = 3; barColor = '#0284c7'; badgeCls = 'risk-low'; }
+      else if (adjustedEntropy >= 40) { tierIdx = 2; barColor = 'var(--risk-medium-solid)'; badgeCls = 'risk-medium'; }
+      else if (adjustedEntropy >= 25) { tierIdx = 1; barColor = 'var(--risk-medhigh-solid)'; badgeCls = 'risk-medhigh'; }
+
+      document.getElementById('pw-strength-bar').style.width = pw ? `${pct}%` : '0%';
+      document.getElementById('pw-strength-bar').style.backgroundColor = barColor;
+      const badge = document.getElementById('pw-strength-badge');
+      badge.className = `inline-flex items-center px-3 py-1 rounded-md border leading-normal ${state.lang === 'ar' ? '' : 'font-mono'} ${pw ? badgeCls : 'surface-elevated'}`;
+      badge.textContent = pw ? `${pct}% · ${dict.pwStrengthTiers[tierIdx]}` : '—';
+
+      document.getElementById('pw-entropy-val').textContent = `${adjustedEntropy} bits`;
+      document.getElementById('pw-crack-val').textContent = pw ? formatCrackTime(adjustedEntropy) : '—';
+
+      const checks = [hasLen, hasUpper, hasLower, hasNum, hasSym, noCommon];
+      document.getElementById('pw-checklist').innerHTML = checks.map((ok, i) => `
+        <div class="flex items-center gap-2 p-2 rounded-lg surface-elevated">
+          <span class="font-mono font-bold" style="color: ${ok ? 'var(--risk-low-solid)' : 'var(--text-muted)'};">${ok ? '✓' : '○'}</span>
+          <span class="${ok ? '' : 'text-muted'}">${dict.pwChecks[i]}</span>
+        </div>
+      `).join('');
+    }
+
+    function formatCrackTime(bits) {
+      // Assumes 10^10 offline GPU guesses/sec
+      const secs = Math.pow(2, bits) / 1e10;
+      const isAr = state.lang === 'ar';
+      if (secs < 1) return isAr ? 'فوري (< 1 ثانية)' : 'Instant (< 1 sec)';
+      if (secs < 60) return `${Math.round(secs)} ${isAr ? 'ثانية' : 'seconds'}`;
+      if (secs < 3600) return `${Math.round(secs / 60)} ${isAr ? 'دقيقة' : 'minutes'}`;
+      if (secs < 86400) return `${Math.round(secs / 3600)} ${isAr ? 'ساعة' : 'hours'}`;
+      if (secs < 31536000) return `${Math.round(secs / 86400)} ${isAr ? 'يوم' : 'days'}`;
+      const years = secs / 31536000;
+      if (years < 1e6) return `${Math.round(years).toLocaleString()} ${isAr ? 'سنة' : 'years'}`;
+      return isAr ? 'ملايين السنين' : 'Centuries+';
+    }
+
+    const WORD_LIST = ['Wolf', 'Shield', 'Cipher', 'Orbit', 'Falcon', 'Matrix', 'Pulse', 'Quartz', 'Beacon', 'Vector', 'Summit', 'Kernel', 'Vortex', 'Cobalt', 'Prism', 'Anchor', 'Signal', 'Horizon', 'Vertex', 'Delta', 'Nexus', 'Aegis', 'Cipher', 'Nova'];
+
+    function secureRandInt(max) {
+      const arr = new Uint32Array(1);
+      window.crypto.getRandomValues(arr);
+      return arr[0] % max;
+    }
+
+    function setGenMode(mode, regen = true) {
+      state.genMode = mode;
+      const isRand = mode === 'random';
+      const btnR = document.getElementById('gen-mode-random');
+      const btnP = document.getElementById('gen-mode-passphrase');
+      btnR.style.backgroundColor = isRand ? 'var(--accent-primary)' : 'transparent';
+      btnR.style.color = isRand ? '#ffffff' : 'var(--text-muted)';
+      btnP.style.backgroundColor = !isRand ? 'var(--accent-primary)' : 'transparent';
+      btnP.style.color = !isRand ? '#ffffff' : 'var(--text-muted)';
+      document.getElementById('gen-random-opts').classList.toggle('hidden', !isRand);
+      document.getElementById('gen-passphrase-opts').classList.toggle('hidden', isRand);
+      if (regen) generateSecret();
+    }
+
+    function updateGenLength() {
+      document.getElementById('gen-length-val').textContent = document.getElementById('gen-length').value;
+      generateSecret();
+    }
+
+    function generateSecret(alsoTest = false) {
+      let out = '';
+      if (state.genMode === 'random') {
+        const len = parseInt(document.getElementById('gen-length').value, 10) || 16;
+        let chars = 'abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ';
+        if (document.getElementById('gen-numbers').checked) chars += '23456789';
+        if (document.getElementById('gen-symbols').checked) chars += '!@#$%^&*()-_=+';
+        for (let i = 0; i < len; i++) out += chars[secureRandInt(chars.length)];
+      } else {
+        const words = [];
+        for (let i = 0; i < 4; i++) words.push(WORD_LIST[secureRandInt(WORD_LIST.length)]);
+        const num = 10 + secureRandInt(90);
+        out = `${words.join('-')}-${num}`;
+      }
+      document.getElementById('gen-output').textContent = out;
+      if (alsoTest) {
+        document.getElementById('pw-input').value = out;
+        analyzePassword();
+      }
+    }
+
+    function copyGeneratedSecret() {
+      const txt = document.getElementById('gen-output').textContent;
+      if (txt) copyTextSafe(txt);
+    }
+
+    /* ========================================================================
+       TAB 2 — TOOL B: REVERSIBLE LAB HARDENING SCRIPT GENERATOR
+       ======================================================================== */
+    function buildHardeningScripts() {
+      const autoLock = document.getElementById('opt-autolock').checked;
+      const mins = parseInt(document.getElementById('opt-timeout').value, 10) || 2;
+      const secs = mins * 60;
+      const sleepLock = document.getElementById('opt-sleeplock').checked;
+      const usbBlock = document.getElementById('opt-usbblock').checked;
+
+      const applyScript = `# ==============================================================================
+# CyberSafe Audit — Apply Technical Controls + Automatic Safe Backup
+# HITU Cybersecurity | Health & Safety (Problem 2: Unsafe Digital Behaviour)
+# ==============================================================================
+$BackupPath = "$env:USERPROFILE\\Desktop\\CyberSafe_Backup.json"
+
+# STEP 1: Auto-Backup Current Settings (Only if no backup exists yet!)
+if (-not (Test-Path $BackupPath)) {
+    Write-Host "[1/2] Backing up your original Windows settings to $BackupPath ..." -ForegroundColor Cyan
+    $desktop = Get-ItemProperty -Path "HKCU:\\Control Panel\\Desktop" -ErrorAction SilentlyContinue
+    $usb = Get-ItemProperty -Path "HKLM:\\SYSTEM\\CurrentControlSet\\Services\\USBSTOR" -ErrorAction SilentlyContinue
+    $pol = Get-ItemProperty -Path "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System" -ErrorAction SilentlyContinue
+
+    # Read current AC & DC display timeouts via powercfg
+    $q = powercfg /query SCHEME_CURRENT SUB_VIDEO VIDEOIDLE 2>$null
+    $acHex = ($q | Select-String "Current AC Power Setting Index").ToString().Split(":")[-1].Trim()
+    $dcHex = ($q | Select-String "Current DC Power Setting Index").ToString().Split(":")[-1].Trim()
+    $acMin = if ($acHex) { [math]::Round([Convert]::ToInt32($acHex, 16) / 60) } else { 10 }
+    $dcMin = if ($dcHex) { [math]::Round([Convert]::ToInt32($dcHex, 16) / 60) } else { 5 }
+
+    $backupObj = [PSCustomObject]@{
+        Timestamp             = (Get-Date).ToString("o")
+        MonitorTimeoutACMin   = $acMin
+        MonitorTimeoutDCMin   = $dcMin
+        ScreenSaveActive      = if ($desktop.ScreenSaveActive) { $desktop.ScreenSaveActive } else { "0" }
+        ScreenSaveTimeOut     = if ($desktop.ScreenSaveTimeOut) { $desktop.ScreenSaveTimeOut } else { "600" }
+        ScreenSaverIsSecure   = if ($desktop.ScreenSaverIsSecure) { $desktop.ScreenSaverIsSecure } else { "0" }
+        InactivityTimeoutSecs = if ($null -ne $pol.InactivityTimeoutSecs) { $pol.InactivityTimeoutSecs } else { 0 }
+        USBSTORStart          = if ($null -ne $usb.Start) { $usb.Start } else { 3 }
+    }
+    $backupObj | ConvertTo-Json | Set-Content -Path $BackupPath -Encoding UTF8
+    Write-Host "Backup saved safely. Your original settings can be restored anytime." -ForegroundColor Green
+} else {
+    Write-Host "[1/2] Existing backup preserved at $BackupPath (original settings protected)." -ForegroundColor Yellow
+}
+
+# STEP 2: Apply Selected Technical Controls
+Write-Host "[2/2] Applying CyberSafe technical controls..." -ForegroundColor Cyan
+${autoLock ? `# Enforce Screen Auto-Lock after ${mins} minute(s) (${secs} seconds)
+powercfg /change monitor-timeout-ac ${mins}
+powercfg /change monitor-timeout-dc ${mins}
+Set-ItemProperty -Path "HKCU:\\Control Panel\\Desktop" -Name "ScreenSaveActive" -Value "1"
+Set-ItemProperty -Path "HKCU:\\Control Panel\\Desktop" -Name "ScreenSaveTimeOut" -Value "${secs}"
+${sleepLock ? `Set-ItemProperty -Path "HKCU:\\Control Panel\\Desktop" -Name "ScreenSaverIsSecure" -Value "1"
+# Optional Machine-Level Inactivity Lock (applies if run as Administrator)
+try { Set-ItemProperty -Path "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System" -Name "InactivityTimeoutSecs" -Value ${secs} -ErrorAction Stop } catch {}` : `# Sleep/resume password prompt left unchanged`}
+rundll32.exe user32.dll,UpdatePerUserSystemParameters` : `# Screen Auto-Lock not selected`}
+${usbBlock ? `
+# Block Unauthorized USB Mass Storage (Requires Administrator)
+try {
+    Set-ItemProperty -Path "HKLM:\\SYSTEM\\CurrentControlSet\\Services\\USBSTOR" -Name "Start" -Value 4 -ErrorAction Stop
+    Write-Host "USB Mass Storage (USBSTOR) blocked." -ForegroundColor Yellow
+} catch {
+    Write-Warning "Run PowerShell as Administrator to apply USBSTOR blocking."
+}` : `
+# USB Mass Storage blocking not selected (optional)`}
+
+Write-Host "CyberSafe technical controls applied! Run Restore-OriginalSettings.ps1 anytime to revert." -ForegroundColor Green`;
+
+      const restoreScript = `# ==============================================================================
+# CyberSafe Audit — Revert / Restore Original Windows Settings
+# Reads Desktop\\CyberSafe_Backup.json and restores your exact previous state.
+# ==============================================================================
+$BackupPath = "$env:USERPROFILE\\Desktop\\CyberSafe_Backup.json"
+
+if (Test-Path $BackupPath) {
+    Write-Host "Reading saved backup from $BackupPath ..." -ForegroundColor Cyan
+    $b = Get-Content -Path $BackupPath -Raw | ConvertFrom-Json
+    $acMin  = [int]$b.MonitorTimeoutACMin
+    $dcMin  = [int]$b.MonitorTimeoutDCMin
+    $ssAct  = [string]$b.ScreenSaveActive
+    $ssTime = [string]$b.ScreenSaveTimeOut
+    $ssSec  = [string]$b.ScreenSaverIsSecure
+    $inact  = [int]$b.InactivityTimeoutSecs
+    $usbVal = [int]$b.USBSTORStart
+} else {
+    Write-Warning "Backup JSON not found. Restoring safe standard Windows defaults..."
+    $acMin = 10; $dcMin = 5; $ssAct = "0"; $ssTime = "600"; $ssSec = "0"; $inact = 0; $usbVal = 3
+}
+
+# Restore Power & Display Timeouts
+powercfg /change monitor-timeout-ac $acMin
+powercfg /change monitor-timeout-dc $dcMin
+
+# Restore Desktop Screensaver & Lock Settings
+Set-ItemProperty -Path "HKCU:\\Control Panel\\Desktop" -Name "ScreenSaveActive" -Value $ssAct
+Set-ItemProperty -Path "HKCU:\\Control Panel\\Desktop" -Name "ScreenSaveTimeOut" -Value $ssTime
+Set-ItemProperty -Path "HKCU:\\Control Panel\\Desktop" -Name "ScreenSaverIsSecure" -Value $ssSec
+
+# Restore Machine-Level Inactivity Timeout & USBSTOR (if run as Administrator)
+try {
+    Set-ItemProperty -Path "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System" -Name "InactivityTimeoutSecs" -Value $inact -ErrorAction Stop
+    Set-ItemProperty -Path "HKLM:\\SYSTEM\\CurrentControlSet\\Services\\USBSTOR" -Name "Start" -Value $usbVal -ErrorAction Stop
+} catch {
+    Write-Host "Note: Admin-only registry keys skipped (run as Admin if USB blocking was applied)." -ForegroundColor Yellow
+}
+
+rundll32.exe user32.dll,UpdatePerUserSystemParameters
+Write-Host "Success! Your original Windows settings have been fully restored." -ForegroundColor Green`;
+
+      return { applyScript, restoreScript };
+    }
+
+    function renderHardeningScripts() {
+      const { applyScript, restoreScript } = buildHardeningScripts();
+      document.getElementById('script-apply-code').textContent = applyScript;
+      document.getElementById('script-restore-code').textContent = restoreScript;
+    }
+
+    function copyScript(which) {
+      const { applyScript, restoreScript } = buildHardeningScripts();
+      copyTextSafe(which === 'apply' ? applyScript : restoreScript);
+    }
+
+    function downloadScript(which) {
+      const { applyScript, restoreScript } = buildHardeningScripts();
+      const content = which === 'apply' ? applyScript : restoreScript;
+      const filename = which === 'apply' ? 'Apply-CyberSafeHardening.ps1' : 'Restore-OriginalSettings.ps1';
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(t().toasts.downloaded);
+    }
+
+    /* ========================================================================
+       TAB 3: RISK MATRIX (5x5) & EDITABLE REGISTER
+       ======================================================================== */
+    function renderRiskSection() {
+      const dict = t();
+      const sorted = [...state.risks].sort((a, b) => (b.likelihood * b.severity) - (a.likelihood * a.severity));
+      const top3 = sorted.slice(0, 3);
+      const top3Ids = new Set(top3.map(x => x.id));
+
+      document.getElementById('top3-spotlight-grid').innerHTML = top3.map((r, idx) => {
+        const h = dict.habits[r.id];
+        const score = r.likelihood * r.severity;
+        const meta = getRiskMeta(score);
+        return `
+          <div class="surface rounded-2xl p-4 flex flex-col justify-between gap-2.5 border-t-4" style="border-top-color: var(--accent-primary);">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-xs font-bold text-muted">${dict.rankPrefix}${idx + 1} · ${r.id}</span>
+              <span class="px-2.5 py-0.5 rounded-lg text-xs font-semibold border font-mono ${meta.cls}">${score} · ${meta.level}</span>
+            </div>
+            <div>
+              <div class="font-bold text-sm">${h.name}</div>
+              <div class="font-mono text-xs text-muted mt-1" dir="ltr">L=${r.likelihood} × S=${r.severity} = ${score}/25</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const lv = dict.riskLevels;
+      document.getElementById('matrix-legend').innerHTML = `
+        <span class="px-1.5 py-0.5 rounded border risk-low">${lv.low}</span>
+        <span class="px-1.5 py-0.5 rounded border risk-medium">${lv.medium}</span>
+        <span class="px-1.5 py-0.5 rounded border risk-medhigh">${lv.medhigh}</span>
+        <span class="px-1.5 py-0.5 rounded border risk-high">${lv.high}</span>
+        <span class="px-1.5 py-0.5 rounded border risk-critical">${lv.critical}</span>
+      `;
+      document.getElementById('axis-likelihood').textContent = dict.axisLikelihood;
+      document.getElementById('axis-severity').textContent = dict.axisSeverity;
+
+      let cellsHtml = '';
+      for (let l = 5; l >= 1; l--) {
+        for (let s = 1; s <= 5; s++) {
+          const score = l * s;
+          const meta = getRiskMeta(score);
+          const matches = state.risks.filter(r => r.likelihood === l && r.severity === s);
+          const isSelected = state.selectedCoord && state.selectedCoord.l === l && state.selectedCoord.s === s;
+          const hasHovered = state.hoveredHabitId && matches.some(m => m.id === state.hoveredHabitId);
+          cellsHtml += `
+            <button type="button" role="gridcell" onclick="inspectCell(${l}, ${s})"
+              aria-label="L=${l}, S=${s}, Risk=${score}"
+              class="aspect-square rounded-xl border p-1 flex flex-col items-center justify-center text-center ${meta.cls} hover:opacity-90 ${(isSelected || hasHovered) ? 'ring-2 ring-[var(--accent-primary)] scale-[1.03]' : ''}">
+              <span class="font-mono text-[11px] font-bold opacity-85">${score}</span>
+              <div class="flex flex-wrap justify-center gap-0.5 mt-0.5">
+                ${matches.map(m => `<span class="px-1 rounded font-mono text-[10px] font-bold" style="background-color: var(--text-primary); color: var(--bg-surface);">${m.id}</span>`).join('')}
+              </div>
+            </button>
+          `;
+        }
+      }
+      document.getElementById('heatmap-grid').innerHTML = cellsHtml;
+
+      if (state.selectedCoord) renderInspector(state.selectedCoord.l, state.selectedCoord.s);
+      else document.getElementById('matrix-inspector').innerHTML = `<div class="text-xs font-mono font-semibold" style="color: var(--accent-primary);">5×5 INSPECTOR</div><p class="text-xs text-muted">${dict.inspectorPrompt}</p>`;
+
+      document.getElementById('risk-register-body').innerHTML = sorted.map(r => {
+        const origIdx = state.risks.findIndex(x => x.id === r.id);
+        const h = dict.habits[r.id];
+        const score = r.likelihood * r.severity;
+        const meta = getRiskMeta(score);
+        const isTop3 = top3Ids.has(r.id);
+        return `
+          <tr onmouseenter="hoverHabit('${r.id}')" onmouseleave="hoverHabit(null)" class="hover:bg-[var(--bg-elevated)]">
+            <td class="py-3.5 px-4">
+              <button type="button" onclick="inspectCell(${r.likelihood}, ${r.severity})" class="text-start group">
+                <div class="font-semibold text-sm group-hover:underline flex items-center gap-1.5 flex-wrap">
+                  <span class="font-mono text-xs text-muted">${r.id}</span>
+                  <span>${h.name}</span>
+                  ${isTop3 ? `<span class="font-mono text-[10px] px-1.5 py-0.5 rounded font-bold" style="background-color: var(--accent-primary-soft); color: var(--accent-primary);">TOP 3</span>` : ''}
+                </div>
+                <div class="text-xs text-muted mt-0.5">${h.note}</div>
+              </button>
+            </td>
+            <td class="py-3.5 px-2 text-center">
+              <select aria-label="Likelihood ${r.id}" onchange="setRiskVal(${origIdx}, 'likelihood', this.value)" class="rounded-lg px-2 py-1.5 text-xs font-mono font-bold surface-elevated border border-token">
+                ${[1,2,3,4,5].map(v => `<option value="${v}" ${r.likelihood === v ? 'selected' : ''}>${v}</option>`).join('')}
+              </select>
+            </td>
+            <td class="py-3.5 px-2 text-center">
+              <select aria-label="Severity ${r.id}" onchange="setRiskVal(${origIdx}, 'severity', this.value)" class="rounded-lg px-2 py-1.5 text-xs font-mono font-bold surface-elevated border border-token">
+                ${[1,2,3,4,5].map(v => `<option value="${v}" ${r.severity === v ? 'selected' : ''}>${v}</option>`).join('')}
+              </select>
+            </td>
+            <td class="py-3.5 px-4 text-end">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-semibold border font-mono ${meta.cls}">${score} · ${meta.level}</span>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function hoverHabit(id) {
+      if (state.hoveredHabitId === id) return;
+      state.hoveredHabitId = id;
+      renderRiskSection();
+    }
+
+    function inspectCell(l, s) {
+      state.selectedCoord = { l, s };
+      renderRiskSection();
+    }
+
+    function renderInspector(l, s) {
+      const dict = t();
+      const score = l * s;
+      const meta = getRiskMeta(score);
+      const matches = state.risks.filter(r => r.likelihood === l && r.severity === s);
+      document.getElementById('matrix-inspector').innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-mono text-xs font-bold" style="color: var(--accent-primary);">${dict.inspectorCoord} L=${l} × S=${s}</span>
+          <span class="px-2 py-0.5 rounded-md text-xs font-semibold border font-mono ${meta.cls}">${score} (${meta.level})</span>
+        </div>
+        ${matches.length
+          ? matches.map(m => `<div class="pt-1.5 border-t border-token"><div class="font-semibold text-xs">${m.id}: ${dict.habits[m.id].name}</div><div class="text-xs text-muted mt-0.5">${dict.habits[m.id].rem}</div></div>`).join('')
+          : `<p class="text-xs text-muted pt-1">${dict.inspectorEmpty}</p>`
+        }
+      `;
+    }
+
+    function setRiskVal(idx, field, val) {
+      state.risks[idx][field] = Math.min(5, Math.max(1, parseInt(val, 10) || 1));
+      state.selectedCoord = { l: state.risks[idx].likelihood, s: state.risks[idx].severity };
+      saveJSON(STORAGE_KEYS.risks, state.risks);
+      renderSelfAudit();
+      renderRiskSection();
+      renderQASection();
+    }
+
+    function resetRiskRegister() {
+      state.risks = JSON.parse(JSON.stringify(DEFAULT_RISKS));
+      state.selectedCoord = null;
+      saveJSON(STORAGE_KEYS.risks, state.risks);
+      renderSelfAudit();
+      renderRiskSection();
+      renderQASection();
+      showToast(t().toasts.risksReset);
+    }
+
+    /* ========================================================================
+       TAB 4: CONTROLS & 4 ISO 7010 LAB SAFETY SIGNS
+       ======================================================================== */
+    function renderControlsSection() {
+      const dict = t();
+      const widths = ['w-full', 'w-full md:w-[96%]', 'w-full md:w-[92%]', 'w-full md:w-[88%]', 'w-full md:w-[84%]'];
+
+      document.getElementById('hoc-list').innerHTML = dict.hoc.map((item, i) => `
+        <div class="mx-auto ${widths[i]} rounded-xl p-4 border-s-4 surface-elevated" style="border-inline-start-color: ${item.color};">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+              <span class="w-7 h-7 rounded-lg font-mono text-xs font-bold text-white flex items-center justify-center shrink-0" style="background-color: ${item.color};">${item.tier}</span>
+              <div>
+                <div class="font-bold text-sm">${item.title}</div>
+                <div class="text-xs text-muted">${item.sub}</div>
+              </div>
+            </div>
+            <span class="font-mono text-xs px-2 py-0.5 rounded surface self-start md:self-auto">${item.tags}</span>
+          </div>
+          <p class="text-sm text-muted mt-2">${item.desc}</p>
+        </div>
+      `).join('');
+
+      const signSvgs = [
+        // 1. Mandatory Blue: Lock Screen (Win + L)
+        `<svg class="w-24 h-24 mb-3" viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="50" r="46" fill="#1d4ed8" />
+          <rect x="30" y="46" width="40" height="28" rx="4" fill="#ffffff" />
+          <path d="M38 46 V35 A12 12 0 0 1 62 35 V46" fill="none" stroke="#ffffff" stroke-width="6.5" stroke-linecap="round" />
+          <circle cx="50" cy="60" r="3.5" fill="#1d4ed8" />
+        </svg>`,
+        // 2. Prohibition Red: No Unknown USB Drives
+        `<svg class="w-24 h-24 mb-3" viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="50" r="44" fill="#ffffff" stroke="#dc2626" stroke-width="8" />
+          <rect x="38" y="34" width="24" height="34" rx="3" fill="#0f172a" />
+          <rect x="43" y="24" width="14" height="10" fill="#64748b" />
+          <line x1="20" y1="20" x2="80" y2="80" stroke="#dc2626" stroke-width="8" stroke-linecap="round" />
+        </svg>`,
+        // 3. Warning Yellow: Password Reuse Risk — Use MFA
+        `<svg class="w-24 h-24 mb-3" viewBox="0 0 100 100" aria-hidden="true">
+          <polygon points="50,10 92,86 8,86" fill="#facc15" stroke="#0f172a" stroke-width="5" stroke-linejoin="round" />
+          <rect x="46" y="34" width="8" height="26" rx="2" fill="#0f172a" />
+          <circle cx="50" cy="72" r="4.5" fill="#0f172a" />
+        </svg>`,
+        // 4. Mandatory Blue: Verify Link Permissions
+        `<svg class="w-24 h-24 mb-3" viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="50" r="46" fill="#1d4ed8" />
+          <path d="M50 20 L74 29 V50 C74 65 62 76 50 81 C38 76 26 65 26 50 V29 Z" fill="none" stroke="#ffffff" stroke-width="5.5" />
+          <path d="M40 50 L47 57 L62 42" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>`
+      ];
+
+      document.getElementById('iso-signs-grid').innerHTML = dict.signs.map((s, i) => `
+        <article class="surface rounded-2xl p-5 border-2 flex flex-col items-center text-center" style="border-color: ${s.border};">
+          <span class="font-mono text-[11px] font-bold tracking-wider px-2.5 py-0.5 rounded mb-3" style="background-color: ${s.badgeBg}; color: ${s.badgeFg};">${s.type}</span>
+          ${signSvgs[i]}
+          <h4 class="font-bold text-sm">${s.title}</h4>
+          <p class="text-xs text-muted mt-1.5">${s.desc}</p>
+        </article>
+      `).join('');
+    }
+
+    /* ========================================================================
+       TAB 5: DYNAMIC Q&A & 10-STUDENT ROSTER
+       ======================================================================== */
+    function renderQASection() {
+      const dict = t();
+      const { n, sortedHabits, sortedCauses } = computeLabStats();
+      const topR = [...state.risks].sort((a, b) => (b.likelihood * b.severity) - (a.likelihood * a.severity)).slice(0, 3);
+
+      let answers = [];
+      if (state.lang === 'ar') {
+        const h1 = sortedHabits[0], h2 = sortedHabits[1], c1 = sortedCauses[0];
+        answers = [
+          n > 0
+            ? `بناءً على ${n} جلسة تقييم ذاتي مجهولة مسجلة، أكثر العادات انتشاراً هي: ${dict.habits[h1.id].short} (${h1.pct}%) و${dict.habits[h2.id].short} (${h2.pct}%).`
+            : 'سجّل جلسات مجهولة في التبويب الأول لحساب أكثر العادات انتشاراً لحظياً.',
+          n > 0
+            ? `الدافع الأول المسجل هو ${dict.causes[c1.key]} (${c1.pct}%)، يليه ضغط الوقت، مما يثبت أن معرفة القاعدة وحدها لا تكفي دون ثقافة سلامة يومية.`
+            : 'الاستسهال والراحة وضغط الوقت هما السببان الرئيسيان للاستمرار في العادات غير الآمنة رغم معرفة القاعدة.',
+          `وفق المعادلة (المخاطرة = L × S)، أعلى ثلاث عادات خطورة هي: (1) ${dict.habits[topR[0].id].short} [${topR[0].likelihood * topR[0].severity}]، و(2) ${dict.habits[topR[1].id].short} [${topR[1].likelihood * topR[1].severity}]، و(3) ${dict.habits[topR[2].id].short} [${topR[2].likelihood * topR[2].severity}].`,
+          'الضوابط الهندسية (التقنية) — مثل فرض MFA والقفل التلقائي القابل للاسترجاع وحجب USB — توقف العادات الخاطئة فوراً، بينما تبني لوحات السلامة والتدريب ثقافة أمان مستدامة.'
+        ];
+      } else {
+        const h1 = sortedHabits[0], h2 = sortedHabits[1], c1 = sortedCauses[0];
+        answers = [
+          n > 0
+            ? `Based on ${n} live anonymous lab sessions, the most common unsafe habits are ${dict.habits[h1.id].short} (${h1.pct}%) and ${dict.habits[h2.id].short} (${h2.pct}%).`
+            : 'Log anonymous sessions in Tab 1 to compute live habit frequencies.',
+          n > 0
+            ? `The #1 reported root cause is ${dict.causes[c1.key]} (${c1.pct}%), showing that knowing the rule is not enough without a daily safety culture.`
+            : 'Convenience and time pressure are the primary reasons students keep unsafe habits despite knowing the rules.',
+          `Using Risk = L × S, the top 3 highest-risk habits are: (1) ${dict.habits[topR[0].id].short} [${topR[0].likelihood * topR[0].severity}], (2) ${dict.habits[topR[1].id].short} [${topR[1].likelihood * topR[1].severity}], and (3) ${dict.habits[topR[2].id].short} [${topR[2].likelihood * topR[2].severity}].`,
+          'Engineering (Technical) controls — such as mandatory MFA, reversible 2-min Auto-Lock, and USB blocking — stop unsafe habits fast, while ISO safety signs and training build a lasting safety culture.'
+        ];
+      }
+
+      document.getElementById('qa-container').innerHTML = dict.qaQuestions.map((q, i) => `
+        <div class="p-5">
+          <div class="font-mono text-xs font-semibold mb-1" style="color: var(--accent-primary);">${dict.qaPrefix} ${i + 1}</div>
+          <h3 class="text-base font-bold">${q}</h3>
+          <p class="text-sm text-muted mt-1.5 leading-relaxed">${answers[i]}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderRosterSection() {
+      const isAr = state.lang === 'ar';
+      const countBadge = document.getElementById('roster-count-badge');
+      if (countBadge) {
+        countBadge.textContent = `${LOCKED_ROSTER.length} ${t().membersBadgeSuffix}`;
+      }
+      const nameField = isAr ? 'nameAr' : 'nameEn';
+      const roleField = isAr ? 'roleAr' : 'roleEn';
+      document.getElementById('roster-tbody').innerHTML = LOCKED_ROSTER.map((s, i) => `
+        <tr>
+          <td class="py-3.5 px-4 font-mono text-xs text-muted tabular-nums">${i + 1}</td>
+          <td class="py-3.5 px-2 font-semibold text-sm">${escapeHtml(s[nameField])}</td>
+          <td class="py-3.5 px-2 font-mono text-sm tabular-nums text-muted" dir="ltr">${escapeHtml(s.id)}</td>
+          <td class="py-3.5 px-4">
+            ${s.isLeader
+              ? `<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold" style="background-color: var(--accent-primary-soft); color: var(--accent-primary);">${escapeHtml(s[roleField])}</span>`
+              : `<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium surface-elevated text-muted">${escapeHtml(s[roleField])}</span>`
+            }
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    /* ========================================================================
+       INITIALIZE APPLICATION
+       ======================================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      initTeamLogo();
+      applyTheme(state.theme);
+      generateSecret(false);
+      applyLanguage(state.lang);
+      activateTab(tabBtns[0]);
+    });
+  </script>
+</body>
+</html>
