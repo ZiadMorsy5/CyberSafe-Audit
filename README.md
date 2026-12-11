@@ -112,8 +112,6 @@ Controls ranked from **most effective** (removing the hazard at its source) to *
 | **Tab 3 — Matrix** | `Interactive 5×5 Risk Matrix` | Visual `Risk = L × S` heatmap ranking 6 unsafe habits and spotlighting the top 3 critical/high risks (`25`, `20`, `16`) | 🟥 Quantitative Risk Rating |
 | **Tab 4 — Controls** | `Hierarchy & ISO 7010 Signs` | 5-tier control framework plus 4 standardized lab safety signs (`Win + L`, No Unknown USBs, Enable MFA, Verify Permissions) | 🟪 Admin & Safety Culture |
 | **Tab 5 — Team** | `Problem Q&A & Team Roster` | Structured answers to all problem questions alongside the locked 13-member **White Wolf** roster | ⬜ Documentation & Team |
-| **Handbook** | `Health_Safety_Problem2_Study_Guide.html` | Interactive Arabic exam prep handbook with copyable handwritten answers, 7 Q&A cards, 5-question quiz, and lab checklist | 📘 Discussion Prep |
-
 <details>
 <summary><b>📊 Click to View Quantitative Risk Rating Matrix (Risk = Likelihood × Severity)</b></summary>
 
