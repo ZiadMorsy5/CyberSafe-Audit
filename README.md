@@ -214,23 +214,23 @@ xdg-open index.html || open index.html
 <p>
   <a href="https://github.com/ZiadMorsy5" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Ziad%20Morsy-Lead-0EA5E9?style=flat-square&logo=github&logoColor=white" alt="Ziad Morsy"/></a>
   <a href="https://github.com/zyiadelkomando-del" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Ziad%20Ahmed-Member-0F172A?style=flat-square&logo=github&logoColor=38BDF8" alt="Ziad Ahmed"/></a>
-  <a href="https://github.com/ZOKSHTAREK" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Ziad%20Tarek-White%20Wolf-0F172A?style=flat-square&logo=github&logoColor=38BDF8" alt="Ziad Tarek"/></a>
-  <a href="https://github.com/khaled42x" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Khaled%20Abdelgalil-White%20Wolf-0F172A?style=flat-square&logo=github&logoColor=38BDF8" alt="Khaled Abdelgalil"/></a>
+  <a href="https://github.com/ZOKSHTAREK" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Ziad%20Tarek-Member-0F172A?style=flat-square&logo=github&logoColor=38BDF8" alt="Ziad Tarek"/></a>
+  <a href="https://github.com/khaled42x" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Khaled%20Abdelgalil-Member-0F172A?style=flat-square&logo=github&logoColor=38BDF8" alt="Khaled Abdelgalil"/></a>
 </p>
 
 <p>
-  <a href="#_" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Khaled%20Mohamed-White%20Wolf-0F172A?style=flat-square&logo=github&logoColor=34D399" alt="Khaled Mohamed"/></a>
-  <a href="#_" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Seif%20Ahmed-White%20Wolf-0F172A?style=flat-square&logo=github&logoColor=34D399" alt="Seif Ahmed"/></a>
-  <a href="#_" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Mamdouh%20Khaled-White%20Wolf-0F172A?style=flat-square&logo=github&logoColor=34D399" alt="Mamdouh Khaled"/></a>
-  <a href="#_" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Noureddine%20Hamdy-White%20Wolf-0F172A?style=flat-square&logo=github&logoColor=34D399" alt="Noureddine Hamdy"/></a>
+  <a href="#_" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Khaled%20Mohamed-Member-0F172A?style=flat-square&logo=github&logoColor=34D399" alt="Khaled Mohamed"/></a>
+  <a href="#_" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Seif%20Ahmed-Member-0F172A?style=flat-square&logo=github&logoColor=34D399" alt="Seif Ahmed"/></a>
+  <a href="#_" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Mamdouh%20Khaled-Member-0F172A?style=flat-square&logo=github&logoColor=34D399" alt="Mamdouh Khaled"/></a>
+  <a href="#_" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Noureddine%20Hamdy-Member-0F172A?style=flat-square&logo=github&logoColor=34D399" alt="Noureddine Hamdy"/></a>
 </p>
 
 <p>
-  <a href="#_" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Nader%20Sabry-White%20Wolf-0F172A?style=flat-square&logo=github&logoColor=FBBF24" alt="Nader Sabry"/></a>
-  <a href="https://github.com/nourhan919" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Nourhan%20Reda-White%20Wolf-0F172A?style=flat-square&logo=github&logoColor=FBBF24" alt="Nourhan Reda"/></a>
-  <a href="#_" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Mariam%20Abdelaal-White%20Wolf-0F172A?style=flat-square&logo=github&logoColor=FBBF24" alt="Mariam Abdelaal"/></a>
-  <a href="https://github.com/hagar-17" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Hagar%20Hassan-White%20Wolf-0F172A?style=flat-square&logo=github&logoColor=FBBF24" alt="Hagar Hassan"/></a>
-  <a href="#_" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Amr%20Ali-White%20Wolf-0F172A?style=flat-square&logo=github&logoColor=FBBF24" alt="Amr Ali"/></a>
+  <a href="#_" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Nader%20Sabry-Member-0F172A?style=flat-square&logo=github&logoColor=FBBF24" alt="Nader Sabry"/></a>
+  <a href="https://github.com/nourhan919" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Nourhan%20Reda-Member-0F172A?style=flat-square&logo=github&logoColor=FBBF24" alt="Nourhan Reda"/></a>
+  <a href="#_" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Mariam%20Abdelaal-Member-0F172A?style=flat-square&logo=github&logoColor=FBBF24" alt="Mariam Abdelaal"/></a>
+  <a href="https://github.com/hagar-17" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Hagar%20Hassan-Member-0F172A?style=flat-square&logo=github&logoColor=FBBF24" alt="Hagar Hassan"/></a>
+  <a href="#_" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Amr%20Ali-Member-0F172A?style=flat-square&logo=github&logoColor=FBBF24" alt="Amr Ali"/></a>
 </p>
 
 </div>
