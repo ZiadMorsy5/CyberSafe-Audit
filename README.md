@@ -213,7 +213,7 @@ xdg-open index.html || open index.html
 
 <p>
   <a href="https://github.com/ZiadMorsy5" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Ziad%20Morsy-Lead-0EA5E9?style=flat-square&logo=github&logoColor=white" alt="Ziad Morsy"/></a>
-  <a href="https://github.com/zyiadelkomando-del" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Ziad%20Ahmed-White%20Wolf-0F172A?style=flat-square&logo=github&logoColor=38BDF8" alt="Ziad Ahmed"/></a>
+  <a href="https://github.com/zyiadelkomando-del" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Ziad%20Ahmed-Member-0F172A?style=flat-square&logo=github&logoColor=38BDF8" alt="Ziad Ahmed"/></a>
   <a href="https://github.com/ZOKSHTAREK" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Ziad%20Tarek-White%20Wolf-0F172A?style=flat-square&logo=github&logoColor=38BDF8" alt="Ziad Tarek"/></a>
   <a href="https://github.com/khaled42x" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Khaled%20Abdelgalil-White%20Wolf-0F172A?style=flat-square&logo=github&logoColor=38BDF8" alt="Khaled Abdelgalil"/></a>
 </p>
