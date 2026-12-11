@@ -1422,21 +1422,7 @@
        ======================================================================== */
     const adminDialog = document.getElementById('admin-dialog');
 
-    function initTeamLogo() {
-      const img = document.getElementById('teamLogoImg');
-      if (img.complete && img.naturalWidth > 0) img.onload();
-      const fallback = document.getElementById('teamLogoFallback');
-      img.onload = () => {
-        img.classList.remove('hidden');
-        fallback.classList.add('hidden');
-      };
-      img.onerror = () => {
-        img.classList.add('hidden');
-        fallback.classList.remove('hidden');
-      };
-      const savedLogo = loadRaw(STORAGE_KEYS.logo, '');
-      img.src = savedLogo || 'logo.jpg';
-    }
+  function initTeamLogo
 
     function openAdminModal() {
       state.lastFocus = document.activeElement;
