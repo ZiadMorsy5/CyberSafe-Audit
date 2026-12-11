@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 392" width="1200" height="392">
+  <defs>
+    <linearGradient id="leadGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0ea5e9"/>
+      <stop offset="50%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+    <linearGradient id="shimmer" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="leadGlow">
+      <feGaussianBlur stdDeviation="3.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="leadClip">
+      <rect x="240" y="64" width="720" height="58" rx="14"/>
+    </clipPath>
+  </defs>
+  <style>
+    .leadBorder { animation: leadPulse 2.8s ease-in-out infinite; }
+    .shimMove { animation: shimSlide 3.6s linear infinite; }
+    @keyframes leadPulse { 0%, 100% { stroke-opacity: 0.55; } 50% { stroke-opacity: 1; } }
+    @keyframes shimSlide { 0% { transform: translateX(-160px); } 100% { transform: translateX(880px); } }
+  </style>
+
+  <rect width="1200" height="392" rx="18" fill="#070d1a" stroke="#243554" stroke-width="1.6"/>
+  <text x="600" y="40" text-anchor="middle" fill="#38bdf8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18.5" font-weight="800" letter-spacing="1.6">WHITE WOLF TEAM • 13 MEMBERS • HITU CYBERSECURITY</text>
+
+  <g>
+    <rect class="leadBorder" x="240" y="64" width="720" height="58" rx="14" fill="#13223a" stroke="url(#leadGrad)" stroke-width="2.2" filter="url(#leadGlow)"/>
+    <g clip-path="url(#leadClip)">
+      <rect class="shimMove" x="240" y="64" width="140" height="58" fill="url(#shimmer)"/>
+    </g>
+    <rect x="256" y="79" width="128" height="28" rx="14" fill="#0284c7"/>
+    <text x="320" y="97" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="800">TEAM LEADER</text>
+    <text x="404" y="99" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="800">Ziad Morsy Ahmed Mohamed</text>
+    <rect x="786" y="79" width="156" height="28" rx="14" fill="#064e3b" stroke="#10b981" stroke-opacity="0.6"/>
+    <text x="864" y="97" text-anchor="middle" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="700">LEAD &amp; ARCHITECT</text>
+  </g>
+
+  <g transform="translate(28, 148)">
+    <rect width="370" height="44" rx="10" fill="#131f35" stroke="#38bdf8" stroke-opacity="0.38" stroke-width="1.3">
+      <animate attributeName="stroke-opacity" values="0.28;0.88;0.28" dur="3.6s" begin="0.00s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="8" y="8" width="30" height="28" rx="7" fill="#0a1324" stroke="#38bdf8" stroke-opacity="0.4"/>
+    <text x="23" y="27" text-anchor="middle" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="800">02</text>
+    <text x="48" y="27" fill="#f1f5f9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600">Ziad Ahmed Mahmoud</text>
+    <circle cx="352" cy="22" r="4" fill="#38bdf8">
+      <animate attributeName="opacity" values="0.35;1;0.35" dur="2.4s" begin="0.00s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+  <g transform="translate(414, 148)">
+    <rect width="370" height="44" rx="10" fill="#131f35" stroke="#38bdf8" stroke-opacity="0.38" stroke-width="1.3">
+      <animate attributeName="stroke-opacity" values="0.28;0.88;0.28" dur="3.6s" begin="0.28s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="8" y="8" width="30" height="28" rx="7" fill="#0a1324" stroke="#38bdf8" stroke-opacity="0.4"/>
+    <text x="23" y="27" text-anchor="middle" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="800">03</text>
+    <text x="48" y="27" fill="#f1f5f9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600">Ziad Tarek Khairy</text>
+    <circle cx="352" cy="22" r="4" fill="#38bdf8">
+      <animate attributeName="opacity" values="0.35;1;0.35" dur="2.4s" begin="0.28s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+  <g transform="translate(800, 148)">
+    <rect width="370" height="44" rx="10" fill="#131f35" stroke="#38bdf8" stroke-opacity="0.38" stroke-width="1.3">
+      <animate attributeName="stroke-opacity" values="0.28;0.88;0.28" dur="3.6s" begin="0.56s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="8" y="8" width="30" height="28" rx="7" fill="#0a1324" stroke="#38bdf8" stroke-opacity="0.4"/>
+    <text x="23" y="27" text-anchor="middle" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="800">04</text>
+    <text x="48" y="27" fill="#f1f5f9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600">Khaled Abdelgalil Hassan</text>
+    <circle cx="352" cy="22" r="4" fill="#38bdf8">
+      <animate attributeName="opacity" values="0.35;1;0.35" dur="2.4s" begin="0.56s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+  <g transform="translate(28, 204)">
+    <rect width="370" height="44" rx="10" fill="#131f35" stroke="#34d399" stroke-opacity="0.38" stroke-width="1.3">
+      <animate attributeName="stroke-opacity" values="0.28;0.88;0.28" dur="3.6s" begin="0.84s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="8" y="8" width="30" height="28" rx="7" fill="#0a1324" stroke="#34d399" stroke-opacity="0.4"/>
+    <text x="23" y="27" text-anchor="middle" fill="#34d399" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="800">05</text>
+    <text x="48" y="27" fill="#f1f5f9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600">Khaled Mohamed Ahmed</text>
+    <circle cx="352" cy="22" r="4" fill="#34d399">
+      <animate attributeName="opacity" values="0.35;1;0.35" dur="2.4s" begin="0.84s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+  <g transform="translate(414, 204)">
+    <rect width="370" height="44" rx="10" fill="#131f35" stroke="#34d399" stroke-opacity="0.38" stroke-width="1.3">
+      <animate attributeName="stroke-opacity" values="0.28;0.88;0.28" dur="3.6s" begin="1.12s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="8" y="8" width="30" height="28" rx="7" fill="#0a1324" stroke="#34d399" stroke-opacity="0.4"/>
+    <text x="23" y="27" text-anchor="middle" fill="#34d399" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="800">06</text>
+    <text x="48" y="27" fill="#f1f5f9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600">Seif Ahmed Mohamed</text>
+    <circle cx="352" cy="22" r="4" fill="#34d399">
+      <animate attributeName="opacity" values="0.35;1;0.35" dur="2.4s" begin="1.12s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+  <g transform="translate(800, 204)">
+    <rect width="370" height="44" rx="10" fill="#131f35" stroke="#34d399" stroke-opacity="0.38" stroke-width="1.3">
+      <animate attributeName="stroke-opacity" values="0.28;0.88;0.28" dur="3.6s" begin="1.40s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="8" y="8" width="30" height="28" rx="7" fill="#0a1324" stroke="#34d399" stroke-opacity="0.4"/>
+    <text x="23" y="27" text-anchor="middle" fill="#34d399" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="800">07</text>
+    <text x="48" y="27" fill="#f1f5f9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600">Mamdouh Khaled Fahmy</text>
+    <circle cx="352" cy="22" r="4" fill="#34d399">
+      <animate attributeName="opacity" values="0.35;1;0.35" dur="2.4s" begin="1.40s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+  <g transform="translate(28, 260)">
+    <rect width="370" height="44" rx="10" fill="#131f35" stroke="#a78bfa" stroke-opacity="0.38" stroke-width="1.3">
+      <animate attributeName="stroke-opacity" values="0.28;0.88;0.28" dur="3.6s" begin="1.68s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="8" y="8" width="30" height="28" rx="7" fill="#0a1324" stroke="#a78bfa" stroke-opacity="0.4"/>
+    <text x="23" y="27" text-anchor="middle" fill="#a78bfa" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="800">08</text>
+    <text x="48" y="27" fill="#f1f5f9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600">Noureddine Hamdy Hashem</text>
+    <circle cx="352" cy="22" r="4" fill="#a78bfa">
+      <animate attributeName="opacity" values="0.35;1;0.35" dur="2.4s" begin="1.68s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+  <g transform="translate(414, 260)">
+    <rect width="370" height="44" rx="10" fill="#131f35" stroke="#a78bfa" stroke-opacity="0.38" stroke-width="1.3">
+      <animate attributeName="stroke-opacity" values="0.28;0.88;0.28" dur="3.6s" begin="1.96s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="8" y="8" width="30" height="28" rx="7" fill="#0a1324" stroke="#a78bfa" stroke-opacity="0.4"/>
+    <text x="23" y="27" text-anchor="middle" fill="#a78bfa" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="800">09</text>
+    <text x="48" y="27" fill="#f1f5f9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600">Nader Sabry Ragab</text>
+    <circle cx="352" cy="22" r="4" fill="#a78bfa">
+      <animate attributeName="opacity" values="0.35;1;0.35" dur="2.4s" begin="1.96s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+  <g transform="translate(800, 260)">
+    <rect width="370" height="44" rx="10" fill="#131f35" stroke="#a78bfa" stroke-opacity="0.38" stroke-width="1.3">
+      <animate attributeName="stroke-opacity" values="0.28;0.88;0.28" dur="3.6s" begin="2.24s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="8" y="8" width="30" height="28" rx="7" fill="#0a1324" stroke="#a78bfa" stroke-opacity="0.4"/>
+    <text x="23" y="27" text-anchor="middle" fill="#a78bfa" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="800">10</text>
+    <text x="48" y="27" fill="#f1f5f9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600">Nourhan Reda Abdelrahim</text>
+    <circle cx="352" cy="22" r="4" fill="#a78bfa">
+      <animate attributeName="opacity" values="0.35;1;0.35" dur="2.4s" begin="2.24s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+  <g transform="translate(28, 316)">
+    <rect width="370" height="44" rx="10" fill="#131f35" stroke="#fbbf24" stroke-opacity="0.38" stroke-width="1.3">
+      <animate attributeName="stroke-opacity" values="0.28;0.88;0.28" dur="3.6s" begin="2.52s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="8" y="8" width="30" height="28" rx="7" fill="#0a1324" stroke="#fbbf24" stroke-opacity="0.4"/>
+    <text x="23" y="27" text-anchor="middle" fill="#fbbf24" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="800">11</text>
+    <text x="48" y="27" fill="#f1f5f9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600">Mariam Abdelaal Ghanem</text>
+    <circle cx="352" cy="22" r="4" fill="#fbbf24">
+      <animate attributeName="opacity" values="0.35;1;0.35" dur="2.4s" begin="2.52s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+  <g transform="translate(414, 316)">
+    <rect width="370" height="44" rx="10" fill="#131f35" stroke="#fbbf24" stroke-opacity="0.38" stroke-width="1.3">
+      <animate attributeName="stroke-opacity" values="0.28;0.88;0.28" dur="3.6s" begin="2.80s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="8" y="8" width="30" height="28" rx="7" fill="#0a1324" stroke="#fbbf24" stroke-opacity="0.4"/>
+    <text x="23" y="27" text-anchor="middle" fill="#fbbf24" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="800">12</text>
+    <text x="48" y="27" fill="#f1f5f9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600">Hagar Hassan Ibrahim</text>
+    <circle cx="352" cy="22" r="4" fill="#fbbf24">
+      <animate attributeName="opacity" values="0.35;1;0.35" dur="2.4s" begin="2.80s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+  <g transform="translate(800, 316)">
+    <rect width="370" height="44" rx="10" fill="#131f35" stroke="#fbbf24" stroke-opacity="0.38" stroke-width="1.3">
+      <animate attributeName="stroke-opacity" values="0.28;0.88;0.28" dur="3.6s" begin="3.08s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="8" y="8" width="30" height="28" rx="7" fill="#0a1324" stroke="#fbbf24" stroke-opacity="0.4"/>
+    <text x="23" y="27" text-anchor="middle" fill="#fbbf24" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="800">13</text>
+    <text x="48" y="27" fill="#f1f5f9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600">Amr Ali Abdelmohsen</text>
+    <circle cx="352" cy="22" r="4" fill="#fbbf24">
+      <animate attributeName="opacity" values="0.35;1;0.35" dur="2.4s" begin="3.08s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+</svg>

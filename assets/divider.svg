@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 28" width="1200" height="28">
+  <defs>
+    <linearGradient id="divLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0b1120" stop-opacity="0"/>
+      <stop offset="22%" stop-color="#38bdf8" stop-opacity="0.65"/>
+      <stop offset="50%" stop-color="#34d399" stop-opacity="0.95"/>
+      <stop offset="78%" stop-color="#38bdf8" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#0b1120" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="sparkR" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="dGlow">
+      <feGaussianBlur stdDeviation="2.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <style>
+    .travelR { animation: moveR 3.4s linear infinite; }
+    .travelL { animation: moveL 3.4s linear infinite; }
+    .gemPulse { transform-origin: 600px 14px; animation: gemBeat 2.4s ease-in-out infinite; }
+    @keyframes moveR { 0% { transform: translateX(-180px); } 100% { transform: translateX(1240px); } }
+    @keyframes moveL { 0% { transform: translateX(1240px); } 100% { transform: translateX(-180px); } }
+    @keyframes gemBeat { 0%, 100% { transform: scale(1); opacity: 0.8; } 50% { transform: scale(1.22); opacity: 1; } }
+  </style>
+  <rect x="0" y="13" width="1200" height="2" fill="url(#divLine)"/>
+  <rect class="travelR" x="0" y="12" width="160" height="4" rx="2" fill="url(#sparkR)" filter="url(#dGlow)"/>
+  <rect class="travelL" x="0" y="12" width="120" height="4" rx="2" fill="url(#sparkR)" opacity="0.65"/>
+  <g class="gemPulse" filter="url(#dGlow)">
+    <polygon points="600,5 609,14 600,23 591,14" fill="#38bdf8"/>
+    <polygon points="600,9 605,14 600,19 595,14" fill="#e0f2fe"/>
+  </g>
+</svg>

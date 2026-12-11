@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 385" width="1200" height="385">
+  <defs>
+    <filter id="tGlow">
+      <feGaussianBlur stdDeviation="2.2" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <style>
+    .l2 { opacity: 0; animation: show2 10s infinite; }
+    .l3 { opacity: 0; animation: show3 10s infinite; }
+    .l4 { opacity: 0; animation: show4 10s infinite; }
+    .l5 { opacity: 0; animation: show5 10s infinite; }
+    .l6 { opacity: 0; animation: show6 10s infinite; }
+    .l7 { opacity: 0; animation: show7 10s infinite; }
+    .prog { animation: fillProg 10s ease-out infinite; }
+    .cursor { animation: blink 0.85s step-end infinite; }
+    .pillPulse { animation: pillBeat 2.2s ease-in-out infinite; }
+    @keyframes show2 { 0%, 10% { opacity: 0; } 14%, 94% { opacity: 1; } 100% { opacity: 0; } }
+    @keyframes show3 { 0%, 22% { opacity: 0; } 26%, 94% { opacity: 1; } 100% { opacity: 0; } }
+    @keyframes show4 { 0%, 34% { opacity: 0; } 38%, 94% { opacity: 1; } 100% { opacity: 0; } }
+    @keyframes show5 { 0%, 46% { opacity: 0; } 50%, 94% { opacity: 1; } 100% { opacity: 0; } }
+    @keyframes show6 { 0%, 62% { opacity: 0; } 66%, 94% { opacity: 1; } 100% { opacity: 0; } }
+    @keyframes show7 { 0%, 74% { opacity: 0; } 78%, 94% { opacity: 1; } 100% { opacity: 0; } }
+    @keyframes fillProg { 0%, 12% { width: 0px; } 48%, 94% { width: 320px; } 100% { width: 0px; } }
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+    @keyframes pillBeat { 0%, 100% { opacity: 0.72; } 50% { opacity: 1; } }
+  </style>
+
+  <rect width="1200" height="385" rx="18" fill="#060b16" stroke="#243554" stroke-width="1.6"/>
+  <rect width="1200" height="44" rx="18" fill="#0e172a"/>
+  <rect y="22" width="1200" height="22" fill="#0e172a"/>
+  <line x1="0" y1="44" x2="1200" y2="44" stroke="#1e2d48"/>
+
+  <circle cx="24" cy="22" r="6" fill="#ef4444"/>
+  <circle cx="44" cy="22" r="6" fill="#f59e0b"/>
+  <circle cx="64" cy="22" r="6" fill="#10b981"/>
+  <text x="540" y="27" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="700">Windows PowerShell — CyberSafe Audit Lab Hardening &amp; Safe Rollback</text>
+
+  <g class="pillPulse" transform="translate(972, 10)">
+    <rect width="208" height="24" rx="12" fill="#064e3b" stroke="#10b981"/>
+    <circle cx="14" cy="12" r="4" fill="#34d399"/>
+    <text x="26" y="16" fill="#a7f3d0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="700">SAFE ROLLBACK ENABLED</text>
+  </g>
+
+  <g font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="14.2">
+    <text x="30" y="84">
+      <tspan fill="#38bdf8" font-weight="700">PS C:\CyberSafe&gt; </tspan>
+      <tspan fill="#f8fafc">.\Apply-LabHardening.ps1 -AutoLockMinutes 2 -BlockUSB</tspan>
+    </text>
+
+    <text class="l2" x="30" y="120">
+      <tspan fill="#a78bfa" font-weight="700">[BACKUP ] </tspan>
+      <tspan fill="#cbd5e1">Snapshot saved -&gt; </tspan>
+      <tspan fill="#38bdf8">Desktop\CyberSafe_Backup.json</tspan>
+    </text>
+
+    <text class="l3" x="30" y="154">
+      <tspan fill="#34d399" font-weight="700">[APPLY  ] </tspan>
+      <tspan fill="#cbd5e1">Enforcing 2-minute Screen Auto-Lock (ScreenSaveTimeOut = 120s, Secure = 1)</tspan>
+    </text>
+
+    <text class="l4" x="30" y="188">
+      <tspan fill="#fbbf24" font-weight="700">[APPLY  ] </tspan>
+      <tspan fill="#cbd5e1">Blocking unauthorized removable USB storage (HKLM:\...\USBSTOR Start = 4)</tspan>
+    </text>
+
+    <g class="l3" transform="translate(30, 206)">
+      <text x="0" y="14" fill="#94a3b8" font-size="12.5" font-weight="700">HARDENING PROGRESS:</text>
+      <rect x="172" y="3" width="320" height="12" rx="6" fill="#1e293b"/>
+      <rect class="prog" x="172" y="3" width="320" height="12" rx="6" fill="#10b981" filter="url(#tGlow)"/>
+      <text x="506" y="14" fill="#34d399" font-size="12.5" font-weight="800">100% VERIFIED</text>
+    </g>
+
+    <text class="l5" x="30" y="254">
+      <tspan fill="#34d399" font-weight="700">[SUCCESS] </tspan>
+      <tspan fill="#86efac">Technical Controls active. Lab workstation hardened against convenience risks.</tspan>
+    </text>
+
+    <text class="l6" x="30" y="302">
+      <tspan fill="#38bdf8" font-weight="700">PS C:\CyberSafe&gt; </tspan>
+      <tspan fill="#f8fafc">.\Restore-OriginalSettings.ps1</tspan>
+    </text>
+
+    <text class="l7" x="30" y="336">
+      <tspan fill="#34d399" font-weight="700">[RESTORE] </tspan>
+      <tspan fill="#a7f3d0">Exact original Windows state restored from CyberSafe_Backup.json — Zero side effects!</tspan>
+    </text>
+
+    <rect class="cursor" x="30" y="354" width="10" height="16" fill="#38bdf8" filter="url(#tGlow)"/>
+  </g>
+</svg>

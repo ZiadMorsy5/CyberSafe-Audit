@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 310" width="1200" height="310">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#040814"/>
+      <stop offset="48%" stop-color="#0b1933"/>
+      <stop offset="100%" stop-color="#06223d"/>
+    </linearGradient>
+    <radialGradient id="orbBlue" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orbGreen" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8">
+        <animate attributeName="stop-color" values="#38bdf8;#a5f3fc;#34d399;#38bdf8" dur="6s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="50%" stop-color="#f0f9ff"/>
+      <stop offset="100%" stop-color="#34d399">
+        <animate attributeName="stop-color" values="#34d399;#38bdf8;#818cf8;#34d399" dur="6s" repeatCount="indefinite"/>
+      </stop>
+    </linearGradient>
+    <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+    <linearGradient id="scanGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grid" width="38" height="38" patternUnits="userSpaceOnUse">
+      <path d="M 38 0 L 0 0 0 38" fill="none" stroke="#38bdf8" stroke-opacity="0.09" stroke-width="1"/>
+    </pattern>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="4.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="softGlow">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <clipPath id="bannerClip">
+      <rect width="1200" height="310" rx="20"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .scan { animation: scanMove 4.6s linear infinite; }
+    .pulse { animation: pulseOp 2s ease-in-out infinite; }
+    .float { animation: floatY 3.8s ease-in-out infinite; }
+    .spinSlow { transform-box: fill-box; transform-origin: center; animation: spinCW 18s linear infinite; }
+    .spinRev { transform-box: fill-box; transform-origin: center; animation: spinCCW 12s linear infinite; }
+    .dash { stroke-dasharray: 8 6; animation: dashFlow 2.2s linear infinite; }
+    .bar1 { animation: growBar1 4.2s ease-in-out infinite; }
+    .bar2 { animation: growBar2 4.2s ease-in-out infinite; }
+    .bar3 { animation: growBar3 4.2s ease-in-out infinite; }
+    .borderPulse { animation: borderGlow 4s ease-in-out infinite; }
+    @keyframes scanMove { 0% { transform: translateY(-60px); } 100% { transform: translateY(340px); } }
+    @keyframes pulseOp { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+    @keyframes floatY { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-7px); } }
+    @keyframes spinCW { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes spinCCW { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+    @keyframes dashFlow { to { stroke-dashoffset: -28; } }
+    @keyframes growBar1 { 0%, 100% { width: 146px; } 50% { width: 132px; } }
+    @keyframes growBar2 { 0%, 100% { width: 117px; } 50% { width: 102px; } }
+    @keyframes growBar3 { 0%, 100% { width: 94px; } 50% { width: 82px; } }
+    @keyframes borderGlow { 0%, 100% { stroke-opacity: 0.32; } 50% { stroke-opacity: 0.78; } }
+  </style>
+
+  <g clip-path="url(#bannerClip)">
+    <rect width="1200" height="310" fill="url(#bgGrad)"/>
+    <rect width="1200" height="310" fill="url(#grid)"/>
+
+    <circle cx="195" cy="155" r="190" fill="url(#orbBlue)">
+      <animate attributeName="r" values="170;205;170" dur="5s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="1010" cy="240" r="175" fill="url(#orbGreen)">
+      <animate attributeName="r" values="155;195;155" dur="6s" repeatCount="indefinite"/>
+    </circle>
+
+    <rect class="scan" x="0" y="0" width="1200" height="54" fill="url(#scanGrad)"/>
+
+    <path d="M 18 44 L 18 18 L 44 18" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-opacity="0.7"/>
+    <path d="M 1156 18 L 1182 18 L 1182 44" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-opacity="0.7"/>
+    <path d="M 18 266 L 18 292 L 44 292" fill="none" stroke="#34d399" stroke-width="2.2" stroke-opacity="0.7"/>
+    <path d="M 1156 292 L 1182 292 L 1182 266" fill="none" stroke="#34d399" stroke-width="2.2" stroke-opacity="0.7"/>
+
+    <path id="traceTop" class="dash" d="M 38 52 L 152 52 L 182 82" fill="none" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.6"/>
+    <circle r="3.5" fill="#7dd3fc" filter="url(#softGlow)">
+      <animateMotion dur="2.8s" repeatCount="indefinite" path="M 38 52 L 152 52 L 182 82"/>
+    </circle>
+
+    <path id="traceBot" class="dash" d="M 1162 258 L 1018 258 L 988 228" fill="none" stroke="#34d399" stroke-opacity="0.45" stroke-width="1.6"/>
+    <circle r="3.5" fill="#6ee7b7" filter="url(#softGlow)">
+      <animateMotion dur="3.1s" repeatCount="indefinite" path="M 1162 258 L 1018 258 L 988 228"/>
+    </circle>
+
+    <g transform="translate(76, 78)"><g class="float">
+      <circle class="spinSlow" cx="72" cy="78" r="78" fill="none" stroke="#38bdf8" stroke-opacity="0.4" stroke-width="1.6" stroke-dasharray="14 8 4 8"/>
+      <circle class="spinRev" cx="72" cy="78" r="64" fill="#0ea5e9" fill-opacity="0.07" stroke="#34d399" stroke-opacity="0.45" stroke-width="1.4" stroke-dasharray="6 6"/>
+      <path d="M72 16 L124 38 L124 82 C124 114 98 136 72 148 C46 136 20 114 20 82 L20 38 Z" fill="#091326" stroke="url(#shieldGrad)" stroke-width="3.6" filter="url(#glow)"/>
+      <path d="M51 81 L66 96 L97 61" fill="none" stroke="#34d399" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/>
+    </g></g>
+
+    <g transform="translate(262, 54)">
+      <rect width="382" height="30" rx="15" fill="#0a162b" stroke="#34d399" stroke-opacity="0.55" stroke-width="1.2"/>
+      <circle class="pulse" cx="18" cy="15" r="5" fill="#34d399" filter="url(#softGlow)"/>
+      <text x="34" y="20" fill="#a7f3d0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1.1">HEALTH &amp; SAFETY • CODING BONUS PLATFORM</text>
+    </g>
+
+    <text x="262" y="146" fill="url(#titleGrad)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="60" font-weight="800" letter-spacing="1.8" filter="url(#glow)">CYBERSAFE AUDIT</text>
+    <text x="264" y="184" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="500">Problem 2: Unsafe Digital Behaviour — Risk Engine &amp; Reversible Hardening</text>
+
+    <g transform="translate(262, 216)">
+      <rect width="186" height="34" rx="9" fill="#13223a" stroke="#38bdf8" stroke-opacity="0.45"/>
+      <text x="93" y="22" text-anchor="middle" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="700">WHITE WOLF TEAM</text>
+
+      <rect x="200" width="194" height="34" rx="9" fill="#13223a" stroke="#10b981" stroke-opacity="0.45"/>
+      <text x="297" y="22" text-anchor="middle" fill="#34d399" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="700">100% CLIENT-SIDE</text>
+
+      <rect x="408" width="214" height="34" rx="9" fill="#13223a" stroke="#a855f7" stroke-opacity="0.45"/>
+      <text x="515" y="22" text-anchor="middle" fill="#c084fc" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="700">HITU • CYBERSECURITY</text>
+    </g>
+
+    <g transform="translate(968, 56)">
+      <rect width="190" height="192" rx="15" fill="#091326" fill-opacity="0.92" stroke="#283a5c" stroke-width="1.5"/>
+      <circle class="pulse" cx="22" cy="26" r="4.5" fill="#ef4444" filter="url(#softGlow)"/>
+      <text x="34" y="30" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700">TOP 3 RISK SCORES</text>
+      <line x1="16" y1="42" x2="174" y2="42" stroke="#1e293b" stroke-width="1"/>
+
+      <text x="20" y="70" fill="#f87171" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="700">PWD REUSE</text>
+      <text x="170" y="70" text-anchor="end" fill="#fca5a5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="14" font-weight="800">25</text>
+      <rect x="20" y="79" width="150" height="7" rx="3.5" fill="#1e293b"/>
+      <rect class="bar1" x="20" y="79" width="146" height="7" rx="3.5" fill="#ef4444" filter="url(#softGlow)"/>
+
+      <text x="20" y="116" fill="#fbbf24" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="700">MFA OFF</text>
+      <text x="170" y="116" text-anchor="end" fill="#fde68a" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="14" font-weight="800">20</text>
+      <rect x="20" y="125" width="150" height="7" rx="3.5" fill="#1e293b"/>
+      <rect class="bar2" x="20" y="125" width="117" height="7" rx="3.5" fill="#f59e0b"/>
+
+      <text x="20" y="162" fill="#fb923c" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="700">RAW USB</text>
+      <text x="170" y="162" text-anchor="end" fill="#fed7aa" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="14" font-weight="800">16</text>
+      <rect x="20" y="171" width="150" height="7" rx="3.5" fill="#1e293b"/>
+      <rect class="bar3" x="20" y="171" width="94" height="7" rx="3.5" fill="#f97316"/>
+    </g>
+  </g>
+  <rect class="borderPulse" x="1.5" y="1.5" width="1197" height="307" rx="19" fill="none" stroke="#38bdf8" stroke-width="1.6"/>
+</svg>
