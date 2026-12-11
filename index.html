@@ -317,7 +317,7 @@
         <!-- Start: Circular White Wolf Team Logo + Title -->
         <div class="flex items-center gap-3 min-w-0">
           <button type="button" id="teamLogoBtn" onclick="openAdminModal()" aria-label="White Wolf Team Logo Settings" title="White Wolf Team">
-            <img id="teamLogoImg" src="logo.jpg" alt="White Wolf Team Logo" class="hidden w-full h-full object-cover" />
+            <img id="teamLogoImg" alt="White Wolf Team Logo" class="hidden w-full h-full object-cover" />
             <svg id="teamLogoFallback" class="w-full h-full" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <defs>
                 <linearGradient id="wwSilver" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -1422,61 +1422,64 @@
        ======================================================================== */
     const adminDialog = document.getElementById('admin-dialog');
 
-   function initTeamLogo() {
-  const img = document.getElementById('teamLogoImg') || document.querySelector('header img');
-  if (!img) return;
-  const svg = img.parentElement ? img.parentElement.querySelector('svg') : null;
-
-  const showImg = () => {
-    img.classList.remove('hidden');
-    img.style.display = 'block';
-    if (svg) {
-      svg.classList.add('hidden');
-      svg.style.display = 'none';
+    function showLogoImage() {
+      const img = document.getElementById('teamLogoImg');
+      const fallback = document.getElementById('teamLogoFallback');
+      if (!img || !fallback) return;
+      img.classList.remove('hidden');
+      img.style.display = 'block';
+      fallback.classList.add('hidden');
+      fallback.style.display = 'none';
     }
-  };
 
-  const showSvg = () => {
-    img.classList.add('hidden');
-    img.style.display = 'none';
-    if (svg) {
-      svg.classList.remove('hidden');
-      svg.style.display = 'block';
+    function showLogoFallback() {
+      const img = document.getElementById('teamLogoImg');
+      const fallback = document.getElementById('teamLogoFallback');
+      if (!img || !fallback) return;
+      img.classList.add('hidden');
+      img.style.display = 'none';
+      fallback.classList.remove('hidden');
+      fallback.style.display = 'block';
     }
-  };
 
-  const saved = localStorage.getItem('cybersafe_team_logo') || localStorage.getItem('cybersafe_custom_logo');
-  if (saved) {
-    img.onload = showImg;
-    img.onerror = showSvg;
-    img.src = saved;
-    if (img.complete && img.naturalWidth > 0) showImg();
-    return;
-  }
+    function initTeamLogo() {
+      const img = document.getElementById('teamLogoImg');
+      if (!img) return;
 
-  const candidates = [
-    './logo.jpg',
-    './Logo.jpg',
-    './logo.JPG',
-    './logo.jpeg',
-    './logo.png',
-    './assets/logo.jpg',
-    './assets/logo.png'
-  ];
-  let idx = 0;
+      const savedLogo = loadRaw(STORAGE_KEYS.logo, '');
+      if (savedLogo) {
+        img.onload = showLogoImage;
+        img.onerror = showLogoFallback;
+        img.src = savedLogo;
+        if (img.complete && img.naturalWidth > 0) showLogoImage();
+        return;
+      }
 
-  function tryNext() {
-    if (idx >= candidates.length) {
-      showSvg();
-      return;
+      const candidates = [
+        './logo.jpg',
+        './Logo.jpg',
+        './logo.JPG',
+        './logo.jpeg',
+        './logo.png',
+        './assets/logo.jpg',
+        './assets/logo.png'
+      ];
+      let idx = 0;
+
+      function tryNext() {
+        if (idx >= candidates.length) {
+          showLogoFallback();
+          return;
+        }
+        const nextSrc = candidates[idx++] + '?v=' + Date.now();
+        img.onload = showLogoImage;
+        img.onerror = tryNext;
+        img.src = nextSrc;
+        if (img.complete && img.naturalWidth > 0) showLogoImage();
+      }
+
+      tryNext();
     }
-    img.onload = showImg;
-    img.onerror = tryNext;
-    img.src = candidates[idx++] + '?v=' + Date.now();
-  }
-
-  tryNext();
-}
 
     function openAdminModal() {
       state.lastFocus = document.activeElement;
@@ -1500,7 +1503,10 @@
         const dataUrl = e.target.result;
         try { localStorage.setItem(STORAGE_KEYS.logo, dataUrl); } catch (_) {}
         const img = document.getElementById('teamLogoImg');
+        img.onload = showLogoImage;
+        img.onerror = showLogoFallback;
         img.src = dataUrl;
+        if (img.complete && img.naturalWidth > 0) showLogoImage();
         closeAdminModal();
         showToast(t().toasts.logoSaved);
       };
@@ -1509,12 +1515,9 @@
 
     function clearCustomLogo() {
       try { localStorage.removeItem(STORAGE_KEYS.logo); } catch (_) {}
-      const img = document.getElementById('teamLogoImg');
-      const fallback = document.getElementById('teamLogoFallback');
-      img.classList.add('hidden');
-      fallback.classList.remove('hidden');
-      img.src = 'logo.jpg';
       document.getElementById('logo-file-input').value = '';
+      showLogoFallback();
+      initTeamLogo();
       closeAdminModal();
       showToast(t().toasts.logoReset);
     }
